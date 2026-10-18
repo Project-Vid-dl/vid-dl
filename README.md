@@ -3,7 +3,7 @@
 </p>
 
 
-# vid-dl v1.5
+# vid-dl v1.6 is Out
 Vid-dl is a modern desktop video downloader.  Download any publicly available videos, audio, playlists and media via a clean, lightweight interface.
 
 ---
@@ -41,6 +41,15 @@ Save your time by cutting off promos in Youtube videos
 * Windows 10 or Windows 11
   (Earlier Windows versions are not officially supported but after extra runtime installations it could run well)
 * Internet connection
+
+The app might automatically detect missing dependencies and assist with installation.
+
+### Mac-OS
+
+* For all apple silicon devices
+  (Earlier chips (before 2019) are not natively supported but simulation layer might be able to run it)
+* Internet connection
+* [Download v 1.6 For Mac](https://www.dropbox.com/scl/fi/p4x1zg11grj6u8q1zrch4/Video-Downloader_1.6.0_aarch64.dmg?rlkey=i2mh0xerycm2fzszu76r96yk6&st=16jtqjto&raw=1)
 
 The app might automatically detect missing dependencies and assist with installation.
 

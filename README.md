@@ -55,11 +55,30 @@ The app might automatically detect missing dependencies and assist with installa
 
 ---
 
-## Installation
+## Installation for Windows
 
 Just download the latest version and run the installation
 Microsoft Visual C++ Redistributable 2015–2022 (x64) (already installed on most systems)
 FFmpeg - the app will ask for a selt installation
+
+## Installation For Mac
+
+Because this app is downloaded outside of the Mac App Store, macOS Gatekeeper may block it from running initially. You can easily bypass this using one of the two methods below:
+
+### Method 1: Clear Quarantine Flags (Recommended)
+Run this command in your Terminal to remove the macOS quarantine attributes. This is the safest and most permanent fix:
+
+```bash
+xattr -d com.apple.quarantine "/Applications/Video Downloader.app"
+```
+
+### Method 2: Manual Bypass
+
+Go to your Applications folder.
+Right-click (or Hold Control and click) the Vid-dl icon.
+Select Open from the shortcut menu.
+Click Open in the dialog box that appears.
+
 
 
 ---

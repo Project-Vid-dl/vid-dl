@@ -1061,11 +1061,11 @@ fn paired_ffmpeg_copies(
 }
 
 fn executable_version(path: &std::path::Path, version_arg: &str) -> Option<String> {
-    let output = Command::new(path)
-        .arg(version_arg)
-        .creation_flags(0x08000000)
-        .output()
-        .ok()?;
+    let mut command = Command::new(path);
+    command.arg(version_arg);
+    #[cfg(target_os = "windows")]
+    command.creation_flags(0x08000000);
+    let output = command.output().ok()?;
     if !output.status.success() {
         return None;
     }

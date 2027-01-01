@@ -14,9 +14,9 @@ const MAX_MESSAGE_SIZE: usize = 1024 * 1024;
 const CHROME_EDGE_EXTENSION_ID: &str = "jhihcjkgdjflekfpdoddcakidgnakjib";
 const FIREFOX_EXTENSION_ID: &str = "viddl-companion@vid-dl.app";
 
-fn suppress_console_window(command: &mut Command) {
+fn suppress_console_window(_command: &mut Command) {
     #[cfg(target_os = "windows")]
-    command.creation_flags(0x08000000);
+    _command.creation_flags(0x08000000);
 }
 
 fn native_host_heartbeat_path() -> Result<PathBuf, String> {

@@ -38,9 +38,23 @@ use io_stats::get_disk_io;
 use network::{NetworkAdapter, NetworkProxyManager};
 mod protocol;
 mod scheduler;
+#[cfg(target_os = "windows")]
 mod snap_overlay;
 mod statistics;
+#[cfg(target_os = "windows")]
 use snap_overlay::set_snap_hit_rect;
+
+#[cfg(not(target_os = "windows"))]
+#[tauri::command]
+fn set_snap_hit_rect(
+    _window: tauri::WebviewWindow,
+    _x: f64,
+    _y: f64,
+    _w: f64,
+    _h: f64,
+) -> Result<(), String> {
+    Ok(())
+}
 
 // ─────────────────────────────────────────────
 // NATIVE TITLEBAR THEME (Windows dark/light mode)
@@ -134,7 +148,7 @@ fn apply_titlebar_theme(window: &tauri::WebviewWindow, is_dark: bool) {
 }
 
 #[cfg(not(target_os = "windows"))]
-fn apply_titlebar_theme(_window: &tauri::Window, _is_dark: bool) {
+fn apply_titlebar_theme(_window: &tauri::WebviewWindow, _is_dark: bool) {
     // No-op on non-Windows targets.
 }
 

@@ -1,0 +1,84 @@
+/* Aurora: polar night with mint and violet light */
+
+body[data-skin="aurora"]:not(.light-theme) {
+  --bg: #0b1220;
+  --bg2: #111a2b;
+  --bg3: #18243a;
+  --bg4: #213150;
+  --border: #263957;
+  --accent: #0e9384;
+  --accent-hover: #0b7a6e;
+  --accent-dim: rgba(45,212,191,.15);
+  --text: #e8f3f6;
+  --text-muted: #70839f;
+  --text-dim: #9fb2ca;
+  --sidebar-bg-top: #111b2e;
+  --sidebar-bg-bottom: #0c1424;
+  --sidebar-border: rgba(148,197,255,.09);
+  --path-box-bg: #111a2b;
+  --path-box-border: #2a3f60;
+  --path-input-bg: #0a101d;
+  --path-input-border: #2a3f60;
+  --setting-row-border: rgba(56,82,120,.45);
+  color-scheme: dark;
+}
+
+body[data-skin="aurora"]:not(.light-theme) .nav-btn.active {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 18%, transparent), color-mix(in srgb, var(--accent) 8%, transparent));
+  border-color: color-mix(in srgb, var(--accent) 28%, transparent);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.05), 0 8px 24px color-mix(in srgb, var(--accent) 10%, transparent);
+}
+body[data-skin="aurora"]:not(.light-theme).sidebar-collapsed .nav-btn.active { background: transparent; border-color: transparent; box-shadow: none; }
+body[data-skin="aurora"]:not(.light-theme).sidebar-collapsed .nav-btn.active .nav-svg {
+  background: color-mix(in srgb, var(--accent) 22%, transparent);
+  border-color: color-mix(in srgb, var(--accent) 48%, transparent);
+  box-shadow: 0 4px 14px color-mix(in srgb, var(--accent) 22%, transparent);
+}
+body[data-skin="aurora"]:not(.light-theme) .adv-nav-ind,
+body[data-skin="aurora"]:not(.light-theme) .liquid-pill {
+  background: color-mix(in srgb, var(--accent) 24%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 42%, transparent);
+}
+body[data-skin="aurora"]:not(.light-theme) .adv-nav:hover { background: color-mix(in srgb, var(--accent) 11%, transparent); }
+body[data-skin="aurora"]:not(.light-theme) .theme-card.active,
+body[data-skin="aurora"]:not(.light-theme) .control-card.active { box-shadow: 0 0 0 1px var(--accent), 0 0 30px color-mix(in srgb, var(--accent) 20%, transparent); }
+body[data-skin="aurora"]:not(.light-theme) .adv-close-btn,
+body[data-skin="aurora"]:not(.light-theme) .proxy-chip,
+body[data-skin="aurora"]:not(.light-theme) .batch-q-info {
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  border-color: color-mix(in srgb, var(--accent) 36%, transparent);
+}
+body[data-skin="aurora"]:not(.light-theme) .batch-q-info:hover { background: color-mix(in srgb, var(--accent) 30%, transparent); }
+body[data-skin="aurora"]:not(.light-theme) .batch-status-pill,
+body[data-skin="aurora"]:not(.light-theme) .batch-loading-panel { border-color: color-mix(in srgb, var(--accent) 34%, transparent); }
+body[data-skin="aurora"]:not(.light-theme) .batch-result-card:hover { border-color: color-mix(in srgb, var(--accent) 55%, transparent); }
+body[data-skin="aurora"]:not(.light-theme) .batch-primary-btn { box-shadow: 0 12px 24px color-mix(in srgb, var(--accent) 22%, transparent); }
+body[data-skin="aurora"]:not(.light-theme) .path-btn.save { background: linear-gradient(180deg, var(--accent), var(--accent-hover)); }
+
+/* Northern lights behind the whole window */
+body[data-skin="aurora"]:not(.light-theme)::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(60% 45% at 30% 0%, rgba(45,212,191,.20), transparent 70%),
+    radial-gradient(45% 55% at 80% 5%, rgba(167,139,250,.17), transparent 70%),
+    radial-gradient(55% 40% at 70% 100%, rgba(56,189,248,.09), transparent 70%);
+}
+
+/* Theme card preview (visible from every theme) */
+.theme-preview-aurora { background: linear-gradient(160deg, #0f3b45 0%, #0b1220 55%, #2a2150 100%); }
+.theme-preview-aurora .theme-preview-bar { background: rgba(33,49,80,.8); }
+.theme-preview-aurora .theme-preview-dot { background: linear-gradient(90deg, #2dd4bf, #a78bfa); }
+
+/* Logo keeps the signature dark colours in every dark theme */
+body[data-skin="aurora"]:not(.light-theme) .logo { color: #9999a8; }
+body[data-skin="aurora"]:not(.light-theme) .logo b,
+body[data-skin="aurora"]:not(.light-theme) .logo-text b { color: #3b82f6; }
+
+/* Replaces the browser's near-black focus outline (e.g. on history items) */
+:where(body[data-skin="aurora"]:not(.light-theme)) :focus-visible { outline: 2px solid var(--accent); }
+
+body[data-skin="aurora"]:not(.light-theme) input[type="checkbox"]:not(:checked) { background: var(--bg3); border-color: var(--text-muted); }

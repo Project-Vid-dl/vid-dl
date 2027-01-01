@@ -1,0 +1,29 @@
+vid-dl (Free Video Downloader) – Third-Party Licenses
+=====================================================
+
+EXTERNAL TOOLS
+-----------------
+
+This application use external tools at runtime.
+These tools are separate projects with their own licenses.
+The versions displayed here are the ones used when this app was generated, not necessarily the current versions used by the app.
+
+yt-dlp (2026.12.12)
+  License: Unlicense
+  Project: https://github.com/yt-dlp/yt-dlp/
+
+ffmpeg (9.1 "Gauss")
+  License: GPL-3.0-or-later
+  Project: https://ffmpeg.org/
+
+ffprobe (9.1 "Gauss")
+  License: GPL-3.0-or-later
+  Project: https://ffmpeg.org/
+
+aria2 (1.37.0)
+  License: GPL-2.0
+  Project: https://aria2.github.io/
+
+deno (v2.9.10)
+  License: MIT
+  Project: https://github.com/denoland/deno/

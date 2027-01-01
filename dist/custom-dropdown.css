@@ -1,0 +1,240 @@
+.custom-select {
+  position: relative;
+  display: inline-block;
+  width: auto;
+  min-width: 0;
+  vertical-align: middle;
+  flex-shrink: 0;
+}
+
+/* For form controls in setting-rows, use fixed width */
+.setting-row .custom-select {
+  width: 220px;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.adv-section > .custom-select {
+  width: 100%;
+  display: block;
+  flex-shrink: 1;
+}
+
+.custom-select__native {
+  position: absolute !important;
+  inset: 0;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Trigger respects parent container width */
+.custom-select__trigger {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 36px;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg3);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  line-height: 1.4;
+  cursor: pointer;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
+  text-align: left;
+  box-sizing: border-box;
+}
+
+.custom-select__trigger:hover {
+  border-color: var(--accent);
+}
+
+.custom-select__trigger:focus-visible {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 24%, transparent);
+}
+
+.custom-select__trigger.is-open {
+  border-color: var(--border);
+  box-shadow: none;
+}
+
+.custom-select__trigger:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+
+.custom-select__label {
+  display: block;
+  flex: 1;
+  min-width: 0;
+  margin-right: 8px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.custom-select__chevron {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  transition: transform 0.18s ease;
+  pointer-events: none;
+  color: var(--text-muted);
+}
+
+.custom-select__chevron svg {
+  width: 12px;
+  height: 12px;
+}
+
+.custom-select.is-open .custom-select__chevron {
+  transform: rotate(180deg);
+}
+
+.custom-select__menu {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 0;
+  right: 0;
+  z-index: 9999;
+  min-width: 0;
+  width: 100%;
+  background: var(--bg4);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.22);
+  overflow: hidden;
+  padding: 12px;
+  display: none;
+  animation: customDropdownFadeIn 0.16s ease both;
+  max-height: 320px;
+  overflow-y: auto;
+  box-sizing: border-box;
+}
+
+.custom-select.is-open .custom-select__menu {
+  display: block;
+}
+
+.custom-select__option {
+  display: block;
+  width: 100%;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+  font-size: 12.5px;
+  transition: background-color 0.14s ease, color 0.14s ease;
+}
+
+.custom-select__option:hover,
+.custom-select__option.is-highlighted {
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  color: var(--text);
+}
+
+.custom-select__option.is-selected {
+  background: color-mix(in srgb, var(--accent) 18%, transparent);
+  color: var(--text);
+}
+
+.custom-select__option.is-disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+
+@keyframes customDropdownFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Preserve existing sizing for app settings controls */
+/* Remove background chevron (setting-select has its own bg-image chevron
+   that conflicts with the custom dropdown's DOM chevron) */
+.custom-select__trigger.setting-select,
+.custom-select__trigger.adv-select {
+  width: 220px;
+  box-sizing: border-box;
+  padding: 8px 12px;
+  background-image: none;
+}
+
+/* Filename preset selects — fixed modest width (the old clamp grew them
+   to 320px as the window widened, which looked oversized next to the
+   other 220px setting controls). */
+#videoPresetSelect,
+#audioPresetSelect {
+  width: 260px !important;
+}
+.setting-row:has(#videoPresetSelect) > .custom-select,
+.setting-row:has(#audioPresetSelect) > .custom-select,
+.setting-row:has(#videoPresetSelect) .custom-select__trigger,
+.setting-row:has(#audioPresetSelect) .custom-select__trigger {
+  width: 260px !important;
+}
+
+/* Open-upward variant — set via fitMenuToViewport() in custom-dropdown.js
+   when there isn't enough room below the trigger. */
+.custom-select.menu-above .custom-select__menu {
+  top: auto;
+  bottom: calc(100% + 10px);
+}
+
+/* ── Aurora and Legacy Dark dropdowns ── */
+body[data-skin]:not(.light-theme) .custom-select__menu {
+  background: var(--bg2);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.4);
+}
+
+body[data-skin="aurora"]:not(.light-theme) .custom-select__menu {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--bg3) 94%, #2dd4bf), var(--bg2) 60%);
+}
+
+body[data-skin="legacy"]:not(.light-theme) .custom-select__menu {
+  background: #383838;
+}
+
+body[data-skin="legacy"]:not(.light-theme) .custom-select__trigger:hover {
+  background-color: #414141;
+  border-color: #4a4a4a;
+}
+
+body[data-skin="legacy"]:not(.light-theme) .custom-select__trigger:focus-visible {
+  border-color: var(--accent);
+}
+
+body[data-skin="legacy"]:not(.light-theme) .custom-select__option:hover,
+body[data-skin="legacy"]:not(.light-theme) .custom-select__option.is-highlighted,
+body[data-skin="legacy"]:not(.light-theme) .custom-select__option.is-selected {
+  background: #414141;
+}
+
+body[data-skin="legacy"]:not(.light-theme) .custom-select__option.is-selected {
+  box-shadow: inset 2px 0 0 var(--accent);
+}

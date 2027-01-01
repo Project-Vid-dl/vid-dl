@@ -1,0 +1,73 @@
+<div class="other-notice" id="universalNotice">
+      <div class="other-notice-icon" aria-hidden="true"></div>
+      <div>
+        <div class="notice-title">Generic Extractor</div>
+        <div class="notice-desc">Supports any public videos with <code>video</code> HTML tag or a file ending in .mp4 or .m3u8</div>
+      </div>
+</div>
+
+<div class="hero" data-source="generic">
+      <h1 id="heroTitle">Download any videos from any sites</h1>
+
+    <div class="download-box">
+        <div class="input-wrap">
+          <input type="text" id="url" placeholder="Paste any video page URL here…" autocomplete="off" spellcheck="false"/>
+          <button type="button" class="paste-btn" id="pasteBtn" aria-label="Paste and fetch">
+            <span class="paste-btn-icon" aria-hidden="true"></span>
+          </button>
+          <button id="fetchBtn" class="download-btn">Fetch the Videos</button>
+        </div>
+
+      <div class="controls-row">
+        <button id="downloadBtn" class="download-btn"> <span class="btn-icon">↓</span>Download</button>
+        <button id="scheduleDownloadBtn" class="schedule-download-btn" type="button" aria-label="Schedule Download">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
+          <span class="schedule-download-label">Schedule</span>
+        </button>
+      </div>
+
+      <div id="qualityPanel" class="quality-panel"></div>
+    
+    </div>
+
+</div>
+
+<style>
+
+.other-notice {
+  display: none;
+  align-items: flex-start;
+  gap: 14px;
+  background: rgba(59,130,246,0.07);
+  border: 1px solid rgba(59,130,246,0.25);
+  border-radius: var(--radius-lg);
+  padding: 14px 18px;
+  margin-bottom: 20px;
+}
+.other-notice.visible { display: flex; }
+
+body.light-theme .other-notice {
+  background: rgba(37,99,235,0.06);
+  border-color: rgba(37,99,235,0.2);
+}
+
+.other-notice-icon {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  margin-top: 2px;
+  background: var(--accent);
+  -webkit-mask: url("../icons/gene.svg") center / contain no-repeat;
+  mask: url("../icons/gene.svg") center / contain no-repeat;
+}
+.notice-title { font-weight: 600; font-size: 13px; margin-bottom: 3px; }
+.notice-desc  { font-size: 12px; color: var(--text-dim); line-height: 1.6; }
+.notice-desc code {
+  font-family: var(--font-mono);
+  color: var(--accent);
+  background: var(--accent-dim);
+  padding: 1px 4px;
+  border-radius: 3px;
+}
+
+</style>

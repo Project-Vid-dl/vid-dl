@@ -1,0 +1,20 @@
+# Local dependencies and build output
+/node_modules/
+/src-tauri/target/
+
+# Local editor and Firebase project configuration
+/.vscode/
+/.firebaserc
+
+# Generated Tauri schemas
+/src-tauri/gen/schemas/
+
+# Optional WiX/MSI installer files (release builds use NSIS .exe installers)
+/src-tauri/agreement.rtf
+/src-tauri/main.wxs
+
+# Platform yt-dlp binaries are downloaded by the release workflow
+/src-tauri/bin/*
+
+# Local-only report
+/Report.txt

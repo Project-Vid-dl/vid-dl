@@ -1,0 +1,9 @@
+Vid-dl is a general-purpose media downloading tool.
+
+Users are solely responsible for ensuring that their use of this software complies with all applicable laws, regulations, and the terms of service of websites they interact with, as well as copyright requirements in their jurisdiction.
+
+The developers of Vid-dl do not encourage or promote copyright infringement, unauthorized distribution of copyrighted material, or violations of platform terms of service.
+
+Users are responsible for ensuring they have the necessary rights, permissions, or licenses to download any content.
+
+By installing or using Vid-dl, you agree that you are solely responsible for your actions and compliance with applicable laws.

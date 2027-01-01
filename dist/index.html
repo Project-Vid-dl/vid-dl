@@ -1,0 +1,2000 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Vid-dl</title>
+  <script src="debug.js"></script>
+  <script type="module" src="themes.js"></script>
+  <script type="module" src="app.js"></script>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="stylesheet" href="custom-dropdown.css"/>
+  <link rel="stylesheet" href="fonts.css"/>
+  <link rel="stylesheet" href="icons.css"/>
+  <link rel="stylesheet" href="styles.aurora.css"/>
+  <link rel="stylesheet" href="styles_legacy_dark.css"/>
+</head>
+<body>
+<script src="startup-ui.js"></script>
+
+<div class="app  unselectable">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-head">
+      <button type="button" class="logo" id="sidebarToggle">
+        <span class="logo-text">vid<b>-dl</b></span>
+      </button>
+      <div class="collapse-slot" id="sidebarCollapseSlot">
+        <div class="collapse-slot-inner">
+          <button type="button" class="collapse-btn" id="sidebarCollapseBtn" aria-label="Collapse sidebar" data-tooltip="Collapse sidebar (Ctrl+B)">
+            <img class="collapse-icon-close" src="./icons/sidebar-close.svg" alt="" width="24" height="24">
+            <img class="collapse-icon-open" src="./icons/sidebar-open.svg" alt="" width="24" height="24">
+          </button>
+        </div>
+      </div>
+    </div>
+
+	<nav class="nav">
+
+	<button class="nav-btn active" data-page="youtube">
+    <svg viewBox="0 0 24 24" class="nav-svg"><path d="M21.6 7.2a2.8 2.8 0 0 0-2-2C17.8 4.7 12 4.7 12 4.7s-5.8 0-7.6.5a2.8 2.8 0 0 0-2 2A29 29 0 0 0 2 12a29 29 0 0 0 .4 4.8 2.8 2.8 0 0 0 2 2c1.8.5 7.6.5 7.6.5s5.8 0 7.6-.5a2.8 2.8 0 0 0 2-2A29 29 0 0 0 22 12a29 29 0 0 0-.4-4.8zM10 15.5v-7l6 3.5-6 3.5z"/></svg>
+    <div class="nav-content">
+    <span class="nav-title">YouTube</span><span class="nav-sub">Video Platform</span></div></button>
+	
+	<button class="nav-btn" data-page="other">
+    <svg viewBox="0 0 24 24" class="nav-svg">
+    <circle cx="12" cy="12" r="9"></circle>
+    <path d="M3.6 9h16.8M3.6 15h16.8M12 3a15.3 15.3 0 0 1 4.5 9A15.3 15.3 0 0 1 12 21a15.3 15.3 0 0 1-4.5-9A15.3 15.3 0 0 1 12 3z"></path>
+  </svg>
+    <div class="nav-content">
+	<span class="nav-title">Universal</span><span class="nav-sub">Standard Extractor</span></div></button>
+
+	<button class="nav-btn" data-page="generic">
+    <svg viewBox="0 0 24 24" class="nav-svg" aria-hidden="true">
+      <path d="M7.5 3.5h6.2L18 7.8v10.7a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 6 18.5v-13A2 2 0 0 1 7.5 3.5zM13.5 3.8v3a1 1 0 0 0 1 1h3"/>
+      <path d="m10 10 5 2.5-5 2.5z" fill="currentColor" stroke="none"/>
+    </svg>
+    <div class="nav-content">
+    <span class="nav-title">Generic</span><span class="nav-sub">Video Downloads</span></div></button>
+
+  <button class="nav-btn" data-page="video-processor">
+    <svg viewBox="0 0 24 24" class="nav-svg"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3zM7 2v3m10-3v3M7 19v3m10-3v3"/></svg>
+    <div class="nav-content">
+      <span class="nav-title">Video Processor</span><span class="nav-sub">Merge · Extract · Convert</span>
+    </div>
+  </button>
+
+  <button class="nav-btn" data-page="http-torrent">
+    <svg viewBox="0 0 24 24" class="nav-svg" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 17v3h16v-3"/></svg>
+    <div class="nav-content">
+      <span class="nav-title">HTTP/Torrent</span><span class="nav-sub">Download anything</span>
+    </div>
+  </button>
+	
+	</nav>
+
+    <div class="bottom-tools">
+
+  <div class="bottom-nav">
+
+    <button class="nav-btn nav-bottom-btn" data-page="queue">
+      <svg viewBox="0 0 24 24" class="nav-svg"><path d="M4 6h12M4 11h12M4 16h8M19 12v8m-3-3 3 3 3-3"/></svg>
+      <div class="nav-content">
+        <span class="nav-title">Queue</span>
+        <span class="nav-sub">Active downloads</span>
+      </div>
+    </button>
+
+    <button class="nav-btn nav-bottom-btn" data-page="history">
+      <svg viewBox="0 0 24 24" class="nav-svg"><path d="M12 8v5l3 3M12 3a9 9 0 1 0 9 9"/></svg>
+      <div class="nav-content">
+        <span class="nav-title">History</span>
+        <span class="nav-sub">Past downloads</span>
+      </div>
+    </button>
+
+  </div>
+
+  <button class="icon-btn settings-trigger" id="settingsBtn" data-tooltip="Settings">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <polygon points="12 2 20.66 7 20.66 17 12 22 3.34 17 3.34 7" />
+  
+  <circle cx="12" cy="12" r="2.5" />
+  </svg>
+
+  </button>
+
+  </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="content">
+
+    <div class="titlebar" data-tauri-drag-region>
+      <div class="window-title" data-tauri-drag-region>
+        <span class="app-label" data-tauri-drag-region>Free Video Downloader</span>
+      </div>
+      <!-- Traffic lights keep the right-hand Windows placement (minimize,
+           maximize, close). Artwork comes from macos-svg/*.svg via CSS. -->
+      <div class="window-controls" role="group" aria-label="Window controls">
+        <button id="min-btn" class="win-btn minimize" type="button" data-tauri-drag-region="false" aria-label="Minimize" title="Minimize"></button>
+        <button id="max-btn" class="win-btn maximize" type="button" data-tauri-drag-region="false" aria-label="Maximize" title="Maximize"></button>
+        <button id="close-btn" class="win-btn close" type="button" data-tauri-drag-region="false" aria-label="Close" title="Close"></button>
+      </div>
+    </div>
+
+    <div class="pages">
+
+  <!-- HOME PAGE -->
+  <div class="page active" id="page-home">
+
+      <section class="home-dashboard" id="homeDashboard" hidden>
+        <header class="home-welcome">
+          <div class="home-eyebrow">VID-DL · YOUR DOWNLOAD WORKSPACE</div>
+          <h1 id="homeGreeting">Good evening</h1>
+          <p id="homeAnnouncement" aria-live="polite" aria-atomic="true">Pick up where you left off or start something new.</p>
+        </header>
+
+        <section class="home-section">
+          <h2 class="home-section-title">Video Download</h2>
+          <div class="home-action-grid">
+            <button type="button" class="home-action-card" data-home-page="youtube">
+              <span class="home-action-icon" aria-hidden="true">
+                <img src="./icons/youtube.svg" alt="">
+              </span>
+              <span><strong>YouTube</strong><small>Download videos and audio</small></span>
+            </button>
+            <button type="button" class="home-action-card" data-home-page="other">
+              <span class="home-action-brands" aria-hidden="true">
+                <img src="./icons/facebook.svg" alt="">
+                <img src="./icons/tiktok.svg" alt="">
+                <img src="./icons/x.svg" alt="">
+                <img src="./icons/instagram.svg" alt="">
+              </span>
+              <span><strong>Universal Video</strong><small>Facebook, TikTok, X and 1000 more</small></span>
+            </button>
+            <button type="button" class="home-action-card" data-home-page="generic">
+              <span class="home-action-icon home-generic-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" focusable="false">
+                  <rect x="3.5" y="5" width="17" height="14" rx="2.5"></rect>
+                  <path d="M10 9.25v5.5l4.75-2.75L10 9.25Z"></path>
+                  <path d="M7.5 2.75v2.1M16.5 2.75v2.1"></path>
+                </svg>
+              </span>
+              <span><strong>Generic Videos</strong><small>Extract video from a direct page</small></span>
+            </button>
+            <button type="button" class="home-action-card" id="homePlaylist">
+              <span class="home-action-icon" aria-hidden="true">
+                <img src="./icons/library-new.svg" alt="">
+              </span>
+              <span><strong>Playlist</strong><small>Download a full YouTube playlist</small></span>
+            </button>
+          </div>
+        </section>
+
+        <section class="home-section">
+          <h2 class="home-section-title">Video Processor</h2>
+          <div class="home-action-grid home-action-grid-compact">
+            <button type="button" class="home-action-card" data-home-processor="merger">
+              <span class="home-action-icon" aria-hidden="true">
+                <img src="./icons/merge.svg" alt="">
+              </span>
+              <span><strong>Merge</strong><small>Combine media tracks</small></span>
+            </button>
+            <button type="button" class="home-action-card" data-home-processor="extractor">
+              <span class="home-action-icon" aria-hidden="true">
+                <img src="./icons/extract.svg" alt="">
+              </span>
+              <span><strong>Extractor</strong><small>Save audio, video or subtitles separately</small></span>
+            </button>
+            <button type="button" class="home-action-card" data-home-processor="reencoder">
+              <span class="home-action-icon" aria-hidden="true">
+                <img src="./icons/video-processor.svg" alt="">
+              </span>
+              <span><strong>Re-encoder</strong><small>Convert media files</small></span>
+            </button>
+          </div>
+        </section>
+
+        <section class="home-section">
+          <h2 class="home-section-title">Internet Download</h2>
+          <button type="button" class="home-action-card home-action-wide" data-home-page="http-torrent">
+            <span class="home-action-icon" aria-hidden="true">
+              <img src="./icons/torrent.svg" alt="">
+            </span>
+            <span><strong>HTTPS · BitTorrent · Magnet · FTP</strong><small>Download direct links, torrents and magnet links</small></span>
+          </button>
+        </section>
+
+        <section class="home-section home-recent-section">
+          <div class="home-recent-heading">
+            <h2 class="home-section-title">Recent Downloads</h2>
+            <button type="button" class="home-view-all" id="homeViewHistory">View history</button>
+          </div>
+          <div class="home-recent-list" id="homeRecentDownloads" aria-live="polite"></div>
+          <p class="home-empty-recent" id="homeRecentEmpty" hidden>No downloads yet. Your recent downloads will appear here.</p>
+        </section>
+
+        <section class="home-section home-statistics" id="homeDownloadStatistics" aria-labelledby="homeStatisticsTitle">
+          <div class="home-statistics-heading">
+            <h2 class="home-section-title" id="homeStatisticsTitle">Download Statistics</h2>
+            <label class="home-statistics-period">
+              <span class="sr-only">Statistics period</span>
+              <svg class="home-statistics-period-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg>
+              <select id="homeStatisticsPeriod">
+                <option value="today">Today</option>
+                <option value="yesterday">Yesterday</option>
+                <option value="this-week">This week</option>
+                <option value="last-week">Last week</option>
+                <option value="last-7-days">Last 7 days</option>
+                <option value="this-month">This month</option>
+                <option value="last-month">Last month</option>
+                <option value="last-30-days" selected>Last 30 days</option>
+                <option value="lifetime">Lifetime</option>
+                <option value="custom">Custom range</option>
+              </select>
+            </label>
+          </div>
+          <div class="home-statistics-custom" id="homeStatisticsCustom" hidden>
+            <label>From <input type="date" id="homeStatisticsStart"></label>
+            <label>To <input type="date" id="homeStatisticsEnd"></label>
+            <p id="homeStatisticsDateError" role="status" hidden></p>
+          </div>
+          <p class="home-statistics-error" id="homeStatisticsError" role="status" hidden></p>
+          <div class="home-statistics-content" id="homeStatisticsContent" aria-live="polite">
+            <div class="home-statistics-totals">
+              <article class="home-stat-card home-stat-card--hero" style="--i:0">
+                <span class="home-stat-label">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l2.5-6 4 12 2.5-6H21"/></svg>
+                  <span id="homeStatisticsPeriodLabel">Selected period</span>
+                </span>
+                <div class="home-stat-figure">
+                  <strong id="homeStatisticsPeriodCount">—</strong>
+                  <em>files</em>
+                </div>
+                <small id="homeStatisticsPeriodBytes">—</small>
+                <div class="home-stat-share">
+                  <div class="home-stat-share-bar" aria-hidden="true"><i id="homeStatisticsShareFill"></i></div>
+                  <span id="homeStatisticsShareText">—</span>
+                </div>
+              </article>
+              <article class="home-stat-card" style="--i:1">
+                <span class="home-stat-label">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="6" rx="7.5" ry="3"/><path d="M4.5 6v6c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3V6M4.5 12v6c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3v-6"/></svg>
+                  All-time downloads
+                </span>
+                <div class="home-stat-figure">
+                  <strong id="homeStatisticsTotalCount">—</strong>
+                  <em>files</em>
+                </div>
+                <small id="homeStatisticsTotalBytes">—</small>
+              </article>
+              <article class="home-stat-card" style="--i:2">
+                <span class="home-stat-label">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 17a8.5 8.5 0 1 1 15 0"/><path d="M12 14l3.5-3.5"/></svg>
+                  Average file size
+                </span>
+                <div class="home-stat-figure">
+                  <strong id="homeStatisticsAvgSize">—</strong>
+                </div>
+                <small>per file in this period</small>
+              </article>
+              <article class="home-stat-card home-stat-card--wide" style="--i:3">
+                <span class="home-stat-label">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8l4.5 4L12 5l3.5 7L20 8l-1.5 10h-13z"/></svg>
+                  Top source
+                </span>
+                <div class="home-stat-top">
+                  <span class="home-stat-avatar" id="homeStatisticsTopAvatar" aria-hidden="true">–</span>
+                  <div class="home-stat-top-copy">
+                    <strong id="homeStatisticsTopDomain">—</strong>
+                    <small id="homeStatisticsTopShare">—</small>
+                  </div>
+                </div>
+              </article>
+            </div>
+            <div class="home-statistics-details">
+              <section class="home-stat-panel home-statistics-chart-panel" style="--i:6">
+                <div class="home-statistics-chart-heading">
+                  <h3 id="homeStatisticsChartTitle">Downloads by size</h3>
+                  <div class="home-seg" id="homeStatisticsChartMode" role="group" aria-label="Chart metric">
+                    <button type="button" data-mode="size" aria-pressed="true">Size</button>
+                    <button type="button" data-mode="count" aria-pressed="false">Files</button>
+                  </div>
+                </div>
+                <div class="home-statistics-chart-layout">
+                  <div class="home-statistics-chart-wrap" id="homeStatisticsChartWrap">
+                    <svg id="homeStatisticsChart" viewBox="0 0 160 160" role="group" aria-label="Download share by domain"></svg>
+                    <div class="home-statistics-center" aria-hidden="true">
+                      <strong id="homeStatisticsCenterValue">—</strong>
+                      <span class="home-statistics-center-label" id="homeStatisticsCenterLabel">Total size</span>
+                      <span class="home-statistics-center-share" id="homeStatisticsCenterShare"></span>
+                    </div>
+                  </div>
+                  <ul class="home-statistics-legend" id="homeStatisticsLegend"></ul>
+                </div>
+                <p class="home-statistics-empty" id="homeStatisticsEmpty" hidden>No completed downloads in this period.</p>
+              </section>
+            </div>
+          </div>
+          <p class="home-statistics-note">Your download statistics are stored locally on this device and are not synced.</p>
+        </section>
+      </section>
+
+      <div id="downloaderView">
+        <div class="source-indicator">
+          <span id="sourceLabel">YouTube</span>
+          <span class="source-divider">›</span>
+          <span id="sourceModeLabel">Standard Extractor</span>
+        </div>
+
+        <div id="dynamicPageContainer"></div>
+      </div>
+
+    </div>
+
+  <!-- QUEUE PAGE -->
+  <div class="page" id="page-queue">
+
+    <div class="queue-section">
+      <div class="section-header">
+        <div class="section-title">Queue</div>
+        <div class="queue-header-actions">
+          <span id="queueEta" hidden></span>
+          <button class="clear-btn" id="clearQueueBtn">Clear completed</button>
+          <span class="queue-count" id="queueCount">0</span>
+        </div>
+      </div>
+
+      <div id="queue" class="item-list"></div>
+      <section class="scheduled-downloads-section" id="scheduledDownloadsSection" aria-labelledby="scheduledDownloadsTitle" hidden>
+        <div class="section-header">
+          <div class="section-title" id="scheduledDownloadsTitle">Scheduled Downloads</div>
+          <button type="button" class="clear-btn" id="refreshScheduledDownloads">Refresh</button>
+        </div>
+        <div id="scheduledDownloadsList" class="scheduled-downloads-list"></div>
+      </section>
+      <section id="aria2QueueSection" class="aria2-queue-section" hidden>
+        <div class="section-title">HTTP/Torrent transfers</div>
+        <div id="aria2QueueJobs" class="http-jobs"></div>
+      </section>
+      <div class="empty-state queue-empty-state" id="emptyQueue">
+        <svg class="queue-empty-state-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <rect x="7" y="11" width="34" height="25" rx="4" stroke="currentColor" stroke-width="2.5"/>
+          <path d="m21 18 9 5.5-9 5.5V18Z" fill="currentColor"/>
+          <path d="M24 3v5m-2.5-2.5h5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M16 42h16" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+        <span>Add some videos to get started.</span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- HISTORY PAGE -->
+  <div class="page" id="page-history">
+    <div class="history-section">
+      <div class="section-header">
+        <div class="section-title">History</div>
+        <div class="history-header-actions">
+          <button class="clear-btn" id="toggleSelectMode">Select</button>
+          <button class="clear-btn history-search-toggle" id="toggleHistorySearch" type="button" aria-label="Search history" title="Search history (Ctrl+F)" aria-expanded="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 4.5 4.5"></path></svg>
+          </button>
+          <button class="clear-btn" id="selectMissingFilesBtn">Select missing files</button>
+          <button class="clear-btn" id="linkFolderBtn" hidden>Link a Folder</button>
+          <button class="clear-btn" id="deleteSelectedHistory" hidden>Clear</button>
+          <button class="clear-btn" id="clearHistory">Clear all</button>
+        </div>
+      </div>
+      <div class="history-search" id="historySearch" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 4.5 4.5"></path></svg>
+        <input id="historySearchInput" type="search" autocomplete="off" placeholder="Search downloads..." aria-label="Search downloads" />
+        <button id="closeHistorySearch" type="button" aria-label="Close history search" title="Close search">×</button>
+      </div>
+      <div id="history" class="item-list"></div>
+      <div class="empty-state history-empty-state" id="emptyHistory">
+        <svg class="history-empty-state-icon" viewBox="0 0 96 80" fill="none" aria-hidden="true">
+          <g transform="rotate(-9 30 25)">
+            <path d="M20 8h19l10 10v26H20a4 4 0 0 1-4-4V12a4 4 0 0 1 4-4Z" fill="currentColor"/>
+            <path d="M39 8v11h10" stroke="var(--bg2)" stroke-width="2.5" stroke-linejoin="round"/>
+          </g>
+          <g transform="rotate(12 67 34)">
+            <rect x="51" y="18" width="31" height="31" rx="6" fill="currentColor"/>
+            <path d="m63 26 12 7.5-12 7.5V26Z" fill="var(--bg2)"/>
+          </g>
+          <g transform="rotate(-18 38 55)">
+            <rect x="23" y="43" width="30" height="27" rx="6" fill="currentColor"/>
+            <path d="M38 50a8 8 0 1 0 7.5 10.8M38 50v5l-4-2" stroke="var(--bg2)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+        </svg>
+        <span>Go and Make your first Download</span>
+      </div>
+      <div id="historyContextMenu" class="history-context-menu" hidden></div>
+    </div>
+  </div>
+
+  <div class="page" id="page-video-processor">
+    <section class="processor-page">
+      <header class="processor-header">
+        <div>
+          <div class="source-indicator">Video Processor <span class="source-divider">›</span> FFmpeg</div>
+          <h1>Video Processor</h1>
+          <p>Merge tracks, extract media, or re-encode video and audio files.</p>
+        </div>
+      </header>
+
+      <nav class="processor-tabs" aria-label="Video processor modes">
+        <button type="button" class="processor-tab active" data-processor-tab="merger" aria-selected="true">Merger</button>
+        <button type="button" class="processor-tab" data-processor-tab="extractor" aria-selected="false">Extractor</button>
+        <button type="button" class="processor-tab" data-processor-tab="reencoder" aria-selected="false">Re-encoder</button>
+      </nav>
+
+      <div class="processor-panel active" id="processor-merger" data-processor-panel="merger">
+        <div class="processor-card">
+          <div class="processor-card-heading">
+            <div><h2>Combine media tracks</h2><p>Select one video, then add audio and subtitle tracks. MKV preserves multiple tracks.</p></div>
+          </div>
+          <div class="processor-file-row">
+            <div class="processor-field">
+              <label>Video file <span class="processor-hint">One video maximum</span></label>
+              <div class="processor-path-row"><span class="processor-path" id="mergeVideoPath">No video selected</span><button type="button" class="setting-btn" id="mergePickVideo">Choose video</button></div>
+            </div>
+          </div>
+          <div class="processor-grid">
+            <div class="processor-field">
+              <label>Audio files <span class="processor-hint">Select multiple</span></label>
+              <div class="processor-path-row"><span class="processor-path" id="mergeAudioPath">No audio files selected</span><button type="button" class="setting-btn" id="mergePickAudio">Add audio</button></div>
+            </div>
+            <div class="processor-field">
+              <label>Subtitle files <span class="processor-hint">Select multiple</span></label>
+              <div class="processor-path-row"><span class="processor-path" id="mergeSubtitlePath">No subtitle files selected</span><button type="button" class="setting-btn" id="mergePickSubtitles">Add subtitles</button></div>
+            </div>
+          </div>
+          <div class="processor-stream-groups" id="mergeStreamChoices" hidden></div>
+          <div class="processor-field">
+            <label for="mergeOutputDirectory">Output directory</label>
+            <div class="processor-path-row"><input class="setting-input" id="mergeOutputDirectory" readonly placeholder="Uses the video file's folder"><button type="button" class="setting-btn" id="mergePickOutput">Choose folder</button></div>
+          </div>
+          <div class="processor-field">
+            <label for="mergeOutputName">Output file name</label>
+            <input class="setting-input" id="mergeOutputName" value="merged.mkv" maxlength="180">
+          </div>
+          <button type="button" class="processor-primary" id="mergeStart" disabled>Merge tracks</button>
+        </div>
+      </div>
+
+      <div class="processor-panel" id="processor-extractor" data-processor-panel="extractor" hidden>
+        <div class="processor-card">
+          <div class="processor-card-heading">
+            <div><h2>Extract media from a video</h2><p>Choose one or more tracks and save them in a separate output file.</p></div>
+          </div>
+          <div class="processor-field">
+            <label>Source video</label>
+            <div class="processor-path-row"><span class="processor-path" id="extractVideoPath">No video selected</span><button type="button" class="setting-btn" id="extractPickVideo">Choose video</button></div>
+          </div>
+          <div class="processor-field">
+            <label for="extractAction">What to extract</label>
+            <select class="setting-select" id="extractAction">
+              <option value="audio">Audio only</option>
+              <option value="video">Video without audio</option>
+              <option value="video-subtitles">Video + selected subtitles</option>
+              <option value="subtitles">Subtitle files</option>
+              <option value="cover">Embedded cover image</option>
+              <option value="frame">Extract a frame</option>
+            </select>
+          </div>
+          <div class="processor-field" id="extractFrameOptions" hidden>
+            <label for="extractFrameTime">Frame time</label>
+            <input class="setting-input" id="extractFrameTime" value="00:00:01" placeholder="HH:MM:SS or seconds">
+          </div>
+          <div class="processor-stream-groups" id="extractStreamChoices" hidden></div>
+          <div class="processor-field">
+            <label for="extractOutputDirectory">Output directory</label>
+            <div class="processor-path-row"><input class="setting-input" id="extractOutputDirectory" readonly placeholder="Uses the source video's folder"><button type="button" class="setting-btn" id="extractPickOutput">Choose folder</button></div>
+          </div>
+          <div class="processor-field">
+            <label for="extractOutputName">Output file name</label>
+            <input class="setting-input" id="extractOutputName" value="extracted.mka" maxlength="180">
+          </div>
+          <button type="button" class="processor-primary" id="extractStart" disabled>Extract</button>
+        </div>
+      </div>
+
+      <div class="processor-panel" id="processor-reencoder" data-processor-panel="reencoder" hidden>
+        <div class="processor-card">
+          <div class="processor-card-heading">
+            <div><h2>Choose what to re-encode</h2><p>Pick a media type first, then choose the source and output encoding.</p></div>
+          </div>
+          <div class="processor-segment" role="group" aria-label="Re-encode media type">
+            <button type="button" class="processor-segment-btn active" data-encode-type="video">Video to video</button>
+            <button type="button" class="processor-segment-btn" data-encode-type="audio">Audio to audio</button>
+          </div>
+          <p class="setting-desc" id="encodeModeHint">The selected video codec and CRF are applied to video; the source audio is copied unchanged.</p>
+          <div class="processor-field">
+            <label>Source file</label>
+            <div class="processor-path-row"><span class="processor-path" id="encodeInputPath">No file selected</span><button type="button" class="setting-btn" id="encodePickInput">Choose file</button></div>
+          </div>
+          <div class="processor-stream-groups" id="encodeStreamChoices" hidden></div>
+          <div class="processor-grid" id="videoEncodeOptions">
+            <div class="processor-field"><label for="videoCodec">Video codec (required)</label><select class="setting-select" id="videoCodec"><option value="libx264">H.264 (widely compatible)</option><option value="libx265">H.265 / HEVC (smaller files)</option><option value="libsvtav1">AV1 (high compression)</option><option value="libvpx-vp9">VP9</option></select></div>
+            <div class="processor-field"><label for="videoQuality">Quality (CRF)</label><select class="setting-select" id="videoQuality"><option value="18">18 · High quality</option><option value="23" selected>23 · Balanced</option><option value="28">28 · Smaller file</option><option value="32">32 · Smallest</option></select></div>
+            <div class="processor-field"><label for="videoContainer">Output container</label><select class="setting-select" id="videoContainer"><option value="mp4">MP4</option><option value="mkv">MKV</option><option value="webm">WebM</option></select></div>
+            <div class="processor-field"><label for="videoHeight">Scale height (optional)</label><select class="setting-select" id="videoHeight"><option value="">As source (no scaling)</option><option value="4320">4320p (8K)</option><option value="2880">2880p (5K)</option><option value="2160">2160p (4K)</option><option value="1440">1440p</option><option value="1080">1080p</option><option value="720">720p</option><option value="480">480p</option></select></div>
+          </div>
+          <div class="processor-grid" id="audioEncodeOptions" hidden>
+            <div class="processor-field"><label for="audioCodec">Audio codec (required)</label><select class="setting-select" id="audioCodec"><option value="aac">AAC (M4A)</option><option value="libmp3lame">MP3</option><option value="libopus">Opus</option><option value="flac">FLAC (lossless)</option></select></div>
+            <div class="processor-field"><label for="audioBitrate">Bitrate</label><select class="setting-select" id="audioBitrate"><option value="128k">128 kbps</option><option value="192k" selected>192 kbps</option><option value="256k">256 kbps</option><option value="320k">320 kbps</option><option value="0">Encoder default (no target bitrate)</option></select></div>
+          </div>
+          <div class="processor-field">
+            <label for="encodeOutputDirectory">Output directory</label>
+            <div class="processor-path-row"><input class="setting-input" id="encodeOutputDirectory" readonly placeholder="Uses the source file's folder"><button type="button" class="setting-btn" id="encodePickOutput">Choose folder</button></div>
+          </div>
+          <div class="processor-field">
+            <label for="encodeOutputName">Output file name</label>
+            <input class="setting-input" id="encodeOutputName" value="re-encoded.mp4" maxlength="180">
+          </div>
+          <button type="button" class="processor-primary" id="encodeStart" disabled>Re-encode video</button>
+        </div>
+      </div>
+
+      <section class="processor-status-card" id="processorStatusCard" hidden aria-live="polite">
+        <div class="processor-status-line"><span id="processorStatusText">Ready</span><span id="processorPercent">0%</span></div>
+        <div class="processor-progress-track"><div id="processorProgressFill"></div></div>
+        <div class="processor-status-detail" id="processorStatusDetail"></div>
+      </section>
+    </section>
+  </div>
+
+  <div class="page" id="page-http-torrent">
+    <section class="http-page">
+      <header class="http-header">
+        <div>
+          <div class="source-indicator">HTTP/Torrent <span class="source-divider">›</span> aria2c</div>
+          <h1>HTTP/Torrent</h1>
+          <p>Download direct links with aria2. Drop torrent files or magnet links below.</p>
+        </div>
+      </header>
+
+      <div class="http-card">
+        <div class="http-field">
+          <label for="aria2Url">Download URL</label>
+          <div class="input-wrap http-url-input-wrap">
+            <input id="aria2Url" type="url" autocomplete="off" spellcheck="false"
+              placeholder="https://example.com/file.zip or magnet:?…">
+            <button type="button" class="paste-btn" id="aria2Paste" aria-label="Paste from clipboard">
+              <span class="paste-btn-icon" aria-hidden="true"></span>
+            </button>
+            <button type="button" class="download-btn" id="aria2Fetch">Get File Info</button>
+          </div>
+          <div class="http-file-info" id="aria2FileInfo" aria-live="polite"></div>
+        </div>
+        <div class="drop-zone http-dropzone" id="aria2Dropzone" aria-label="Drop a torrent file or magnet link">
+          <span class="drop-icon" aria-hidden="true">⤵</span>
+          <span class="drop-text">
+            <span class="drop-title">Drop a torrent file or magnet link here</span>
+            <span class="drop-sub">TORRENT · MAGNET — add it directly to the download list</span>
+          </span>
+        </div>
+        <div class="http-field">
+          <label for="aria2OutputDirectory">Download folder</label>
+          <div class="http-url-row">
+            <input id="aria2OutputDirectory" class="setting-input" readonly>
+            <button type="button" class="setting-btn" id="aria2ChooseDirectory">Choose folder</button>
+          </div>
+        </div>
+        <div class="http-field">
+          <label for="aria2OutputName">File name <span class="processor-hint">Optional; aria2 uses the server/torrent name when blank</span></label>
+          <input id="aria2OutputName" class="setting-input" maxlength="240" placeholder="Use the original file name">
+        </div>
+        <div class="http-prefs">
+          <div class="setting-row">
+              <div class="setting-info">
+                <div class="setting-name">Custom aria2 preferences</div>
+                <div class="setting-desc">Tune speed, retries, segments and network behavior. When off, aria2 defaults are used.</div>
+              </div>
+              <label class="toggle"><input type="checkbox" id="aria2PrefsToggle"/><span class="toggle-slider"></span></label>
+            </div>
+          <div id="aria2PrefsGroup" class="http-prefs-group" hidden>
+
+            <div class="http-pref">
+              <div class="setting-row">
+              <div class="setting-info">
+                <div class="setting-name">Limit download speed <span class="profile-info" tabindex="0" data-tooltip="Maximum download speed for this aria2 job. Turn off for unlimited speed." aria-label="Maximum download speed for this aria2 job. Turn off for unlimited speed.">!</span></div>
+                <div class="setting-desc">Cap the speed of each download job.</div>
+              </div>
+              <label class="toggle"><input type="checkbox" id="aria2SpeedEnabled"/><span class="toggle-slider"></span></label>
+            </div>
+              <div class="http-pref-body" data-depends="aria2SpeedEnabled">
+                <div class="http-field">
+                  <label for="aria2SpeedLimit"><span>Maximum speed</span></label>
+                  <div class="http-unit-row"><input id="aria2SpeedLimit" class="setting-input" type="number" min="0" max="100000" step="1" value="0"><span>KiB/s</span></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="http-pref">
+              <div class="setting-row">
+              <div class="setting-info">
+                <div class="setting-name">Retry failed downloads</div>
+                <div class="setting-desc">Try again when a connection fails.</div>
+              </div>
+              <label class="toggle"><input type="checkbox" id="aria2RetryEnabled"/><span class="toggle-slider"></span></label>
+            </div>
+              <div class="http-pref-body" data-depends="aria2RetryEnabled">
+                <div class="http-field">
+                  <label for="aria2MaxTries"><span>Attempts</span><span class="profile-info" tabindex="0" data-tooltip="Maximum number of attempts aria2 makes before giving up on a download." aria-label="Maximum number of attempts aria2 makes before giving up on a download.">!</span></label>
+                  <input id="aria2MaxTries" class="setting-input" type="number" min="1" max="10" step="1" value="5">
+                </div>
+                <div class="http-field">
+                  <label for="aria2RetryWait"><span>Wait between retries</span><span class="profile-info" tabindex="0" data-tooltip="Seconds aria2 waits before retrying a failed connection." aria-label="Seconds aria2 waits before retrying a failed connection.">!</span></label>
+                  <div class="http-unit-row"><input id="aria2RetryWait" class="setting-input" type="number" min="0" max="60" step="1" value="5"><span>seconds</span></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="http-pref">
+              <div class="setting-row">
+              <div class="setting-info">
+                <div class="setting-name">Split downloads into segments <span class="profile-info" tabindex="0" data-tooltip="Segmented downloads are faster on servers that allow multiple connections. Choose either a fixed segment count or a segment size, never both." aria-label="Segmented downloads are faster on servers that allow multiple connections. Choose either a fixed segment count or a segment size, never both.">!</span></div>
+                <div class="setting-desc">Download one file over several parallel connections. Off uses a single connection.</div>
+              </div>
+              <label class="toggle"><input type="checkbox" id="aria2SplitEnabled"/><span class="toggle-slider"></span></label>
+            </div>
+              <div class="http-pref-body" data-depends="aria2SplitEnabled">
+                <div class="http-field">
+                  <label for="aria2SplitMode"><span>Segment by</span><span class="profile-info" tabindex="0" data-tooltip="Segment count: you pick how many parallel segments to use. Segment size: aria2 works out the count from the file size (up to 16)." aria-label="Segment count: you pick how many parallel segments to use. Segment size: aria2 works out the count from the file size (up to 16).">!</span></label>
+                  <select id="aria2SplitMode" class="setting-select">
+                    <option value="count">Segment count</option>
+                    <option value="size">Segment size</option>
+                  </select>
+                </div>
+                <div class="http-field" data-mode-field="count">
+                  <label for="aria2Split"><span>Segment count</span><span class="profile-info" tabindex="0" data-tooltip="Number of parallel segments and connections (2-16). Very small files may use fewer." aria-label="Number of parallel segments and connections (2-16). Very small files may use fewer.">!</span></label>
+                  <input id="aria2Split" class="setting-input" type="number" min="1" max="16" step="1" value="8">
+                </div>
+                <div class="http-field" data-mode-field="size">
+                  <label for="aria2MinSplitSize"><span>Minimum segment size</span><span class="profile-info" tabindex="0" data-tooltip="aria2 never makes segments smaller than this, so larger files get more segments (up to 16) and small files get fewer." aria-label="aria2 never makes segments smaller than this, so larger files get more segments (up to 16) and small files get fewer.">!</span></label>
+                  <div class="http-unit-row"><input id="aria2MinSplitSize" class="setting-input" type="number" min="1" max="1024" step="1" value="20"><span>MiB</span></div>
+                </div>
+                <div class="http-segment-hint" id="aria2SegmentHint" aria-live="polite"></div>
+                <input id="aria2Connections" type="hidden" value="8">
+              </div>
+            </div>
+
+            <div class="http-pref">
+              <div class="setting-row">
+              <div class="setting-info">
+                <div class="setting-name">Limit torrent upload speed <span class="profile-info" tabindex="0" data-tooltip="Maximum total upload speed while seeding or downloading torrents. Turn off for unlimited upload." aria-label="Maximum total upload speed while seeding or downloading torrents. Turn off for unlimited upload.">!</span></div>
+                <div class="setting-desc">Applies to BitTorrent jobs only. HTTP downloads are not affected.</div>
+              </div>
+              <label class="toggle"><input type="checkbox" id="aria2UploadEnabled"/><span class="toggle-slider"></span></label>
+            </div>
+              <div class="http-pref-body" data-depends="aria2UploadEnabled">
+                <div class="http-field">
+                  <label for="aria2UploadLimit"><span>Maximum upload speed</span></label>
+                  <div class="http-unit-row"><input id="aria2UploadLimit" class="setting-input" type="number" min="0" max="100000" step="1" value="0"><span>KiB/s</span></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="http-pref">
+              <div class="setting-row">
+                <div class="setting-info">
+                  <div class="setting-name">Disable IPv6 <span class="profile-info" tabindex="0" data-tooltip="Passes --disable-ipv6=true to aria2. Enable this if IPv6 routing is unreliable; aria2 will use IPv4 instead." aria-label="Passes --disable-ipv6=true to aria2. Enable this if IPv6 routing is unreliable; aria2 will use IPv4 instead.">!</span></div>
+                  <div class="setting-desc">Use IPv4 only for aria2 downloads. Off keeps aria2's default network behavior.</div>
+                </div>
+                <label class="toggle"><input type="checkbox" id="aria2DisableIpv6"/><span class="toggle-slider"></span></label>
+              </div>
+            </div>
+
+            <div class="http-pref">
+              <div class="setting-row">
+                <div class="setting-info">
+                  <div class="setting-name">File allocation <span class="profile-info" tabindex="0" data-tooltip="Choose whether aria2 preallocates disk space. None starts quickly; prealloc reserves the full size first; trunc creates the file at its final size." aria-label="Choose whether aria2 preallocates disk space. None starts quickly; prealloc reserves the full size first; trunc creates the file at its final size.">!</span></div>
+                  <div class="setting-desc">How disk space is reserved for new files.</div>
+                </div>
+                <select id="aria2FileAllocation" class="setting-select">
+                  <option value="none">None (fast start)</option>
+                  <option value="prealloc">Preallocate</option>
+                  <option value="trunc">Truncate to size</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="http-pref">
+              <div class="setting-row">
+              <div class="setting-info">
+                <div class="setting-name">Verify completed downloads <span class="profile-info" tabindex="0" data-tooltip="Regular HTTP downloads can only be verified when a checksum is supplied." aria-label="Regular HTTP downloads can only be verified when a checksum is supplied.">!</span></div>
+                <div class="setting-desc">Checks hashes included with torrent or Metalink downloads and re-downloads damaged pieces.</div>
+              </div>
+              <label class="toggle"><input type="checkbox" id="aria2CheckIntegrity" checked/><span class="toggle-slider"></span></label>
+            </div>
+            </div>
+
+            <div class="http-pref">
+              <div class="setting-row">
+              <div class="setting-info">
+                <div class="setting-name">Enable DHT for public torrents <span class="profile-info" tabindex="0" data-tooltip="Uses DHT and UDP trackers to discover peers for public torrents. Has no effect on HTTP downloads." aria-label="Uses DHT and UDP trackers to discover peers for public torrents. Has no effect on HTTP downloads.">!</span></div>
+                <div class="setting-desc">Find peers through the distributed hash table. Private torrents disable DHT automatically.</div>
+              </div>
+              <label class="toggle"><input type="checkbox" id="aria2EnableDht" checked/><span class="toggle-slider"></span></label>
+            </div>
+            </div>
+
+          </div>
+        </div>
+        <button type="button" class="processor-primary" id="aria2Start">Download</button>
+        <div class="http-jobs" id="aria2Jobs" aria-live="polite"></div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<!-- TERMINAL PANEL -->
+<div class="terminal-panel" id="terminalPanel" data-view="output">
+  <div class="terminal-resize-handle" id="terminalResizeHandle"></div>
+  <div class="terminal-header">
+    <div class="terminal-tabs">
+      <button class="terminal-tab active" data-terminal-tab="output">Output</button>
+      <button class="terminal-tab" data-terminal-tab="bandwidth">Bandwidth</button>
+      <button class="terminal-tab" data-terminal-tab="disk">Disk</button>
+    </div>
+    <div class="terminal-actions">
+      <button class="terminal-action-btn" id="terminalCopyBtn">Copy</button>
+      <button class="terminal-action-btn" id="terminalClearBtn">Clear</button>
+      <button class="terminal-action-btn" id="terminalCloseBtn">✕</button>
+    </div>
+  </div>
+  <div class="terminal-body" id="terminalBody">
+    <div class="terminal-welcome">Waiting for yt-dlp commands...</div>
+  </div>
+  <div class="terminal-stats-view" id="terminalStatsView" data-stats-page="bandwidth">
+    <div class="tsv-page" data-stats-page="bandwidth">
+      <div class="tsv-top">
+        <div class="tsv-readout">
+          <span class="tsv-label">Bandwidth</span>
+          <span class="tsv-value" id="bwValue">0 B/s</span>
+          <span class="tsv-peak" id="bwPeak"></span>
+        </div>
+        <div class="terminal-stats-seg" id="bwWindowSeg">
+          <button type="button" class="terminal-stats-seg-btn active" data-bw-window="60">60 seconds</button>
+          <button type="button" class="terminal-stats-seg-btn" data-bw-window="300">5 minutes</button>
+        </div>
+      </div>
+      <div class="terminal-stats-graph" id="bwGraphWrap"><canvas id="bwGraph"></canvas></div>
+      <div class="tsv-bottom">
+        <span class="tsv-detail" id="bwDetail">session: 0 B downloaded</span>
+      </div>
+    </div>
+    <div class="tsv-page" data-stats-page="disk">
+      <div class="tsv-top">
+        <div class="tsv-readout">
+          <span class="tsv-label">Disk</span>
+          <span class="tsv-value" id="diskValue">0 B/s</span>
+          <span class="tsv-peak" id="diskPeak"></span>
+        </div>
+        <div class="terminal-stats-seg" id="diskWindowSeg">
+          <button type="button" class="terminal-stats-seg-btn active" data-bw-window="60">60 seconds</button>
+          <button type="button" class="terminal-stats-seg-btn" data-bw-window="300">5 minutes</button>
+        </div>
+      </div>
+      <div class="terminal-stats-graph" id="diskGraphWrap"><canvas id="diskGraph"></canvas></div>
+      <div class="tsv-bottom">
+        <span class="tsv-detail" id="diskDetail">Read 0 B/s &middot; Write 0 B/s &middot; session: 0 B read, 0 B written</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+</main>
+
+<script src="custom-dropdown.js"></script>
+
+<!-- SETTINGS OVERLAY -->
+<div class="settings-overlay" id="settingsOverlay">
+  <div class="settings-panel">
+
+    <div class="settings-header">
+      <span class="settings-title">Preference</span>
+      <button class="settings-close" id="settingsClose">✕</button>
+    </div>
+
+    <div class="settings-body">
+
+      <div class="settings-group">
+        <div class="settings-group-label">Download</div>
+
+        <div class="setting-row">
+          <div class="setting-info">
+            <div class="setting-name">Embed Thumbnail</div>
+            <div class="setting-desc">Embeds the video thumbnail into the downloaded file</div>
+          </div>
+          <label class="toggle">
+            <input type="checkbox" id="thumbnailToggle"/>
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+        
+
+        <div class="setting-row">
+          <div class="setting-info">
+            <div class="setting-name">Subtitles</div>
+            <div class="setting-desc">Download subtitles automatically when available<br><span class="setting-link" id="openSubtitleSettings">Advanced → Subtitles</span></div>
+          </div>
+          <label class="toggle">
+            <input type="checkbox" id="subsToggle"/>
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+
+        <div class="setting-row">
+          <div class="setting-info">
+            <div class="setting-name">Attach Metadata</div>
+            <div class="setting-desc">Embed title, uploader and other metadata into the video file properties</div>
+          </div>
+          <label class="toggle">
+            <input type="checkbox" id="metadataToggle"/>
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+
+        <div class="setting-row">
+          <div class="setting-info">
+            <div class="setting-name">No Playlist</div>
+            <div class="setting-desc">Download only the single video when a playlist URL is given<br><a class="setting-link" href="#playlist" id="openPlaylistPage">Need Playlist Download?</a></div>
+          </div>
+          <label class="toggle">
+            <input type="checkbox" id="noPlaylistToggle" checked/>
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+
+        <div class="setting-row" style="border-top: 1px solid var(--line); padding-top: 8px;">
+          <div class="setting-info">
+            <div class="setting-name">Authentication</div>
+            <div class="setting-desc">Enable passing browser cookies, .netrc or cookie.txt files to yt-dlp for login-protected content<br><span class="setting-link" id="openAuthSettings">Advanced → Auth &amp; Extras</span></div>
+          </div>
+          <label class="toggle">
+            <input type="checkbox" id="authToggle"/>
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+      </div>
+
+      <button class="setting-btn" id="advancedSettingsBtn"> Advance Settings </button>
+
+      <div class="settings-group">
+        <div class="settings-group-label">About</div>
+        <div class="setting-row">
+          <div class="setting-info">
+            <div class="setting-name">vid-dl</div>
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <code class="version-code" id="versionCode">Version 2.0</code>
+              <button type="button" id="checkUpdateBtn" class="icon-btn check-update-btn" aria-label="Check for updates" data-tooltip="Check for updates">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M20 11a8 8 0 0 0-14.9-4L4 9"/>
+                  <path d="M4 4v5h5"/>
+                  <path d="M4 13a8 8 0 0 0 14.9 4L20 15"/>
+                  <path d="M20 20v-5h-5"/>
+                </svg>
+              </button>
+            </div>
+            <div class="setting-desc">Free video downloader</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<div id="homeUsernameModal" class="path-modal home-username-modal" hidden>
+  <form class="path-box home-username-box" id="homeUsernameForm">
+    <div class="path-title">Welcome to vid-dl</div>
+    <p class="home-username-copy">What should we call you? Your name is stored only on this device.</p>
+    <label class="home-username-label" for="homeUsernameInput">Your name</label>
+    <input id="homeUsernameInput" class="setting-input" type="text" maxlength="40" autocomplete="given-name" required placeholder="Enter your name">
+    <p class="home-username-error" id="homeUsernameError" role="alert" hidden></p>
+    <div class="path-actions">
+      <button type="submit" class="path-btn save">Continue</button>
+    </div>
+  </form>
+</div>
+
+
+<div id="errorModal" class="path-modal">
+
+  <div class="path-box error-box">
+    <div class="path-title" id="errorModalTitle">
+      Something went wrong
+    </div>
+    <div class="error-modal-message" id="errorModalMessage"></div>
+
+    <button type="button" class="error-details-toggle" id="errorDetailsToggle">
+      Show Details
+    </button>
+    <pre class="error-details-raw" id="errorDetailsRaw" hidden></pre>
+
+    <div class="path-actions">
+      <button id="errorModalOk" class="path-btn save">
+        OK
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- APP UPDATE DIALOG -->
+<div id="updateModal" class="path-modal">
+  <div class="path-box error-box">
+    <div class="path-title" id="updateModalTitle">
+      Update Available
+    </div>
+    <div class="error-modal-message" id="updateModalMessage"></div>
+
+    <div class="path-actions">
+      <button id="updateCancelBtn" class="path-btn cancel">
+        Cancel
+      </button>
+      <button id="updateConfirmBtn" class="path-btn save">
+        Update
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ADVANCED SETTINGS -->
+<div id="advancedSettingsOverlay" class="adv-overlay">
+  <div class="adv-window">
+
+  <div class="adv-sidebar">
+      <span class="adv-nav-ind" id="advNavInd"></span>
+      <div class="adv-title">
+        Advanced Settings
+      </div>
+      <button class="adv-nav active" data-tab="general">
+        General
+      </button>
+      <button class="adv-nav" data-tab="download">
+        Download
+      </button>
+      <button class="adv-nav" data-tab="subtitles">
+        Subtitles
+      </button>
+      <button class="adv-nav" data-tab="connection">
+        Connection
+      </button>
+      <button class="adv-nav" data-tab="auth">
+        Auth & Extras
+      </button>
+      <button class="adv-nav" data-tab="dependencies">
+        Dependencies
+      </button>
+      <button class="adv-nav" data-tab="notifications">
+        Notifications
+      </button>
+      <button class="adv-nav" data-tab="lab" hidden>
+        Lab
+      </button>
+      <button class="adv-nav" data-tab="about">
+        About 
+      </button>
+  </div>
+
+  <div class="adv-content">
+
+      <!-- Appearance -->
+      <div class="adv-tab active" id="generalTab">
+
+        <div class="adv-section">
+          <div class="adv-section-title"> Appearance </div>
+          <div class="adv-section-sub">Choose how vid-dl looks</div>
+          <div class="adv-card-row">
+            <button class="theme-card active" data-theme="dark">
+              <span class="theme-card-preview theme-preview-dark">
+                <span class="theme-preview-bar"></span>
+                <span class="theme-preview-dot"></span>
+              </span>
+              <span class="theme-card-label">Dark</span>
+            </button>
+            <button class="theme-card" type="button" data-skin-card="aurora">
+              <span class="theme-card-preview theme-preview-aurora">
+                <span class="theme-preview-bar"></span>
+                <span class="theme-preview-dot"></span>
+              </span>
+              <span class="theme-card-label">Aurora</span>
+            </button>
+            <button class="theme-card" data-theme="light">
+              <span class="theme-card-preview theme-preview-light">
+                <span class="theme-preview-bar"></span>
+                <span class="theme-preview-dot"></span>
+              </span>
+              <span class="theme-card-label">Light</span>
+            </button>
+            <button class="theme-card" data-theme="system">
+              <span class="theme-card-preview theme-preview-system">
+                <span class="theme-preview-bar"></span>
+                <span class="theme-preview-dot"></span>
+              </span>
+              <span class="theme-card-text">
+                <span class="theme-card-label">System</span>
+                <span class="theme-card-sub">Follows your OS theme</span>
+              </span>
+            </button>
+          </div>
+        </div>
+
+        <div class="adv-section">
+          <div class="adv-section-title"> Window </div>
+          <div class="adv-section-sub"></div>
+          <div class="adv-card-row">
+            <button class="control-card" id="nativeControlsBtn" data-controls="native">
+              <span class="control-card-preview control-card-preview-native">
+                <span class="control-icon">
+                  <svg width="11" height="11" viewBox="0 0 10 10" fill="none"><path d="M1 5h8" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg>
+                </span>
+                <span class="control-icon">
+                  <svg width="11" height="11" viewBox="0 0 10 10" fill="none"><rect x="1.2" y="1.2" width="7.6" height="7.6" rx="0.8" stroke="currentColor" stroke-width="1.1"/></svg>
+                </span>
+                <span class="control-icon control-icon-close">
+                  <svg width="11" height="11" viewBox="0 0 10 10" fill="none"><path d="M1.6 1.6l6.8 6.8M8.4 1.6L1.6 8.4" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg>
+                </span>
+              </span>
+              <span class="control-card-label">Default Controls</span>
+              <span class="control-card-sub">Native title bar</span>
+            </button>
+            <button class="control-card" id="trafficControlsBtn" data-controls="traffic">
+              <span class="control-card-preview">
+                <span class="control-dot control-dot-green"></span>
+                <span class="control-dot control-dot-yellow"></span>
+                <span class="control-dot control-dot-red"></span>
+              </span>
+              <span class="control-card-label">Traffic Lights</span>
+              <span class="control-card-sub">macOS-style controls</span>
+            </button>
+          </div>
+        </div>
+        <div class="adv-section">
+          <div class="adv-section-title"> Behavior </div>
+          <div class="adv-section-sub">App behavior preferences</div>
+          <div class="setting-row">
+            <div class="setting-info">
+              <div class="setting-name">Start at login</div>
+              <div class="setting-desc">Launch vid-dl automatically when you sign in</div>
+            </div>
+            <label class="setting-checkbox">
+              <input type="checkbox" id="startupOnStart">
+              <span class="checkmark"></span>
+            </label>
+          </div>
+          <div class="setting-row">
+            <div class="setting-info">
+              <div class="setting-name">Close to Tray</div>
+              <div class="setting-desc">Minimized to system tray instead of fully quitting</div>
+            </div>
+            <label class="setting-checkbox">
+              <input type="checkbox" id="minimizeToTray">
+              <span class="checkmark"></span>
+            </label>
+          </div>
+          <div class="setting-row">
+            <div class="setting-info">
+              <div class="setting-name">Auto Paste</div>
+              <div class="setting-desc">Automatically fill empty URL fields from clipboard on startup or focus</div>
+            </div>
+            <label class="setting-checkbox">
+              <input type="checkbox" id="autoPaste">
+              <span class="checkmark"></span>
+            </label>
+          </div>
+          <div class="setting-row">
+            <div class="setting-info">
+              <div class="setting-name">Show Logs</div>
+              <div class="setting-desc">See realtime Terminal Output (Ctrl+`)</div>
+            </div>
+            <label class="setting-checkbox">
+              <input type="checkbox" id="showLogs">
+              <span class="checkmark"></span>
+            </label>
+          </div>
+        </div>
+
+        <div class="adv-section">
+          <div class="adv-section-title"> Performance </div>
+          <div class="adv-section-sub">Hardware Acceleration applies only to video re-encoding in Video Processor; it does not affect merging, extraction, audio re-encoding, or downloads.</div>
+          <div class="setting-row">
+            <div class="setting-info">
+              <div class="setting-name">Hardware Acceleration</div>
+              <div class="setting-desc">Uses GPU decoding, scaling, and encoding for supported video re-encoding with NVIDIA NVENC/CUDA, Intel Quick Sync, or VAAPI. Requires compatible hardware, drivers, and FFmpeg support.</div>
+            </div>
+            <label class="toggle" aria-label="Hardware Acceleration">
+              <input type="checkbox" id="hardwareAcceleration">
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+          <div class="setting-row">
+            <div class="setting-info">
+              <div class="setting-name">Use aria2c for multi-connection downloads</div>
+              <div class="setting-desc">Uses aria2c, if installed, to make multi-connection downloads that may be faster on supported sites. Some sites, such as Facebook, may block or throttle these requests. Leave this off if downloads fail.</div>
+            </div>
+            <label class="toggle" aria-label="Use aria2c for multi-connection downloads">
+              <input type="checkbox" id="aria2cYtdlpEnabled">
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+        </div>
+        
+      </div>
+
+      <!-- DOWNLOAD -->
+      <div class="adv-tab" id="downloadTab">
+        <div class="adv-section">
+          <div class="adv-section-title"> Output </div>
+          <div class="setting-row" id="outputDirRow">
+            <div class="setting-info">
+              <div class="setting-name">Output Directory</div>
+              <div class="setting-desc">Where downloaded files are saved</div>
+            </div>
+            <div class="setting-row-actions">
+              <button type="button" class="setting-reset-btn" id="resetOutputDirBtn" hidden>&times;</button>
+              <button class="setting-btn" id="chooseDirBtn">Browse</button>
+            </div>
+          </div>
+        </div>
+        <div class="adv-section">
+          <div class="adv-section-title"> File Naming </div>
+            <div class="fn-type-tabs">
+              <button type="button" class="fn-type-tab active" data-fn-type="video">Video</button>
+              <button type="button" class="fn-type-tab" data-fn-type="audio">Audio</button>
+            </div>
+
+            <div class="fn-panel" id="fnPanelVideo">
+              <div class="setting-row">
+                <div class="setting-info">
+                  <div class="setting-name">Filename preset</div>
+                  <div class="setting-desc">Choose the naming style for video downloads</div>
+                </div>
+                <select id="videoPresetSelect" class="setting-select">
+                  <option value="%(title)s [%(id)s] [%(height)sp].%(ext)s">Title + ID + Height</option>
+                  <option value="%(title)s.%(ext)s">Title only</option>
+                  <option value="%(title)s [%(id)s].%(ext)s">Title + ID</option>
+                  <option value="%(title).200s-(%(height)sp%(fps).0f).%(ext)s">Title + quality</option>
+                  <option value="%(uploader)s/%(title)s.%(ext)s">Folder per uploader — uploader\title</option>
+                  <option value="%(playlist)s/%(playlist_index)s - %(title)s.%(ext)s">Playlist folders — playlist\title</option>
+                  <option value="__custom__">Custom</option>
+                </select>
+              </div>
+              <div class="setting-row" id="videoTemplateRow">
+                <div class="setting-info">
+                  <div class="setting-name">Filename format</div>
+                  <div class="setting-desc">Full yt-dlp output template syntax<br>%(title)s [%(id)s] [%(height)sp].%(ext)s &nbsp; %(uploader)s &nbsp; %(playlist)s &nbsp; %(fps).0f<br><span class="setting-link" data-url="https://vid-dl.pages.dev/docs/filenaming">Read Docs</span></div>
+                </div>
+                <input type="text" id="videoTemplateInput" autocomplete="off" class="setting-input" placeholder="%(title)s [%(id)s] [%(height)sp].%(ext)s" />
+              </div>
+            </div>
+
+            <div class="fn-panel" id="fnPanelAudio" hidden>
+              <div class="setting-row">
+                <div class="setting-info">
+                  <div class="setting-name">Filename preset</div>
+                  <div class="setting-desc">Choose the naming style for audio downloads</div>
+                </div>
+                <select id="audioPresetSelect" class="setting-select">
+                  <option value="%(title)s [%(id)s] [%(abr)skbps].%(ext)s">Title + ID + Bitrate</option>
+                  <option value="%(title)s.%(ext)s">Title only</option>
+                  <option value="%(title)s [%(id)s].%(ext)s">Title + ID</option>
+                  <option value="%(title).200s-(%(abr)dk).%(ext)s">Title + quality</option>
+                  <option value="%(uploader)s/%(title)s.%(ext)s">Folder per uploader — uploader\title</option>
+                  <option value="__custom__">Custom</option>
+                </select>
+              </div>
+              <div class="setting-row" id="audioTemplateRow">
+                <div class="setting-info">
+                  <div class="setting-name">Filename format</div>
+                  <div class="setting-desc">Full yt-dlp output template syntax<br>%(title)s [%(id)s] [%(abr)skbps].%(ext)s &nbsp; %(uploader)s &nbsp; %(artist)s &nbsp; %(album)s<br><span class="setting-link" data-url="https://vid-dl.pages.dev/docs/filenaming">Read Docs</span></div>
+                </div>
+                <input type="text" id="audioTemplateInput" autocomplete="off" class="setting-input" placeholder="%(title)s [%(id)s] [%(abr)skbps].%(ext)s" />
+              </div>
+            </div>
+
+            <div class="setting-row">
+              <div class="setting-info">
+                <div class="setting-name">Restrict filenames</div>
+                <div class="setting-desc">Replaces spaces with underscores and removes special characters like "&amp;" from filenames</div>
+              </div>
+              <label class="setting-checkbox">
+                <input type="checkbox" id="restrictFilenamesToggle">
+                <span class="checkmark"></span>
+              </label>
+            </div>
+            <div class="setting-row">
+              <div class="setting-info">
+                <div class="setting-name">Reverse playlist numbering</div>
+                <div class="setting-desc">Number playlist items from the end instead of the beginning</div>
+              </div>
+              <label class="setting-checkbox">
+                <input type="checkbox" id="playlistReverseToggle">
+                <span class="checkmark"></span>
+              </label>
+            </div>
+            <div class="fn-example" id="fnExampleOutput">Example output: <code>—</code></div>
+          </div>
+        <div class="adv-section">
+          <div class="adv-section-title"> Duplicates </div>
+          <div class="setting-row">
+            <div class="setting-info">
+              <div class="setting-name">Duplicate Handling</div>
+              <div class="setting-desc">What to do when the file already exists in the output directory</div>
+            </div>
+            <select id="duplicateHandlingSelect" class="setting-select">
+              <option value="rename">Numeric Rename — file (1).ext</option>
+              <option value="replace">Replace with New</option>
+              <option value="abort">Abort</option>
+            </select>
+          </div>
+        </div>
+        <div class="adv-section" id="presetSection">
+          <div class="adv-section-title"> Download Presets </div>
+
+          <div class="setting-row">
+              <div class="setting-info">
+                <div class="setting-name">Preset</div>
+                <div class="setting-desc">Choose a download preset to skip quality selection</div>
+              </div>
+              <select id="presetSelect" class="setting-select">
+                <option value="choose">Choose Every Time</option>
+                <option value="best_mp4">Best MP4</option>
+                <option value="best_audio">Best Audio</option>
+                <option value="smallest">Smallest File</option>
+              </select>
+            </div>
+
+          <div class="setting-row">
+            <div class="setting-info">
+              <div class="setting-name">Preset description</div>
+              <div class="setting-desc" id="presetDescription">Choose a preset to see a full description.</div>
+            </div>
+          </div>
+
+          <div id="customPresetsContainer"></div>
+
+
+          <div class="setting-row">
+            <button id="addPresetBtn" class="setting-btn">Add Preset</button>
+          </div>
+        </div>
+
+        <!-- Custom Preset Modal -->
+        <div id="customPresetModal" class="path-modal" hidden>
+          <div class="path-box preset-box">
+            <div class="path-title">Create Custom Preset</div>
+
+            <div class="preset-form">
+              <div class="form-row">
+                <label class="form-label">Preset name</label>
+                <input id="presetNameInput" class="setting-input" type="text" placeholder="My Preset" />
+              </div>
+
+              <div class="form-row">
+                <label class="form-label">Format</label>
+                <select id="presetFormatSelect" class="setting-select">
+                  <option>MP4</option>
+                  <option>WEBM</option>
+                  <option>MP3</option>
+                  <option>M4A</option>
+                </select>
+              </div>
+
+              <div class="form-row">
+                <label class="form-label">Resolution</label>
+                <select id="presetQualitySelect" class="setting-select">
+                  <option>8K</option>
+                  <option>4K</option>
+                  <option>1440p</option>
+                  <option>1080p</option>
+                  <option>720p</option>
+                  <option>480p</option>
+                  <option>360p</option>
+                  <option>Lowest</option>
+                </select>
+              </div>
+
+              <div class="form-row">
+                <label class="form-label">Audio bitrate</label>
+                <select id="presetBitrateSelect" class="setting-select">
+                  <option>Max</option>
+                  <option>192</option>
+                  <option>128</option>
+                  <option>96</option>
+                  <option>64</option>
+                  <option>Lowest</option>
+                </select>
+              </div>
+
+              <div class="path-actions">
+                <button id="presetCancel" class="path-btn cancel">Cancel</button>
+                <button id="presetSave" class="path-btn save">Save Preset</button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- SUBTITLES -->
+      <div class="adv-tab" id="subtitlesTab">
+        <div class="adv-section">
+          <div class="adv-section-title"> Download preferences </div>
+          <div class="adv-section-sub">Defaults applied to every download — pick specific tracks per video on the Fetch page</div>
+          <div class="setting-row">
+            <div class="setting-info">
+              <div class="setting-name">Subtitle source</div>
+              <div class="setting-desc">Prefer manually uploaded captions, auto-generated ones, or both</div>
+            </div>
+            <select id="subSourceSelect" class="setting-select">
+              <option value="manual">Manual only</option>
+              <option value="auto">Auto-generated (default)</option>
+              <option value="both">Manual &amp; auto-generated</option>
+            </select>
+          </div>
+          <div class="setting-row">
+            <div class="setting-info">
+              <div class="setting-name">Default languages</div>
+              <div class="setting-desc">Which subtitle languages to download by default</div>
+            </div>
+            <select id="subLangPrefSelect" class="setting-select">
+              <option value="en">English only</option>
+              <option value="en_selected">English + selected</option>
+              <option value="all">All available</option>
+            </select>
+          </div>
+          <div class="setting-row" id="subLangsCustomRow" hidden>
+            <div class="setting-info">
+              <div class="setting-name">Extra languages</div>
+              <div class="setting-desc">Comma-separated language codes (e.g. es,ja,de) downloaded alongside English<br>It primarily follows the ISO 639-1 (2-letter) standard for standard subtitle languages<br><a class="setting-link" href="#" data-url="https://vid-dl.pages.dev/docs#subtitles/languages">Read Docs</a></div>
+            </div>
+            <input type="text" id="subLangsCustomInput" autocomplete="off" class="setting-input" placeholder="es,ja,de" />
+          </div>
+          <div class="setting-row">
+            <div class="setting-info">
+              <div class="setting-name">Subtitle format</div>
+              <div class="setting-desc">Preferred format — falls back to the best available when it isn't offered</div>
+            </div>
+            <select id="subFormatSelect" class="setting-select">
+              <option value="best">Best available</option>
+              <option value="srt">SRT</option>
+              <option value="vtt">WebVTT</option>
+              <option value="ass">ASS</option>
+            </select>
+          </div>
+        </div>
+        <div class="adv-section">
+          <div class="adv-section-title"> Output </div>
+          <div class="adv-section-sub">How subtitle files are stored</div>
+          <div class="setting-row">
+            <div class="setting-info">
+              <div class="setting-name">Save as separate subtitle files</div>
+              <div class="setting-desc">Keep subtitle files next to the downloaded video</div>
+            </div>
+            <label class="setting-checkbox">
+              <input type="checkbox" id="subSeparateCheck" checked>
+              <span class="checkmark"></span>
+            </label>
+          </div>
+          <div class="sub-template-reveal" id="subFilenameTemplateReveal" aria-hidden="true">
+            <div class="setting-row">
+              <div class="setting-info">
+                <div class="setting-name">Subtitle filename template</div>
+                <div class="setting-desc">Customize subtitle filenames using yt-dlp fields such as %(title)s and %(id)s</div>
+              </div>
+              <input type="text" id="subFilenameTemplateInput" class="setting-input"
+                autocomplete="off" spellcheck="false" placeholder="%(title)s [%(id)s].%(ext)s" disabled>
+            </div>
+          </div>
+          <div class="setting-row">
+            <div class="setting-info">
+              <div class="setting-name">Embed subtitles in the video when supported</div>
+              <div class="setting-desc">Requires FFmpeg and a container that supports subtitle streams (MP4/MKV)</div>
+            </div>
+            <label class="setting-checkbox">
+              <input type="checkbox" id="subEmbedCheck">
+              <span class="checkmark"></span>
+            </label>
+          </div>
+        </div>
+        <div class="adv-section">
+          <div class="fn-example">
+            The Subtitles toggle in the quick settings panel turns subtitle downloads on or off. Tracks you tick on the Fetch page override these defaults for that download only.
+          </div>
+        </div>
+      </div>
+
+      <!-- CONNECTION -->
+      <div class="adv-tab" id="connectionTab">
+        <div class="adv-section">
+          <div class="adv-section-title">
+            Proxy Settings
+          </div>
+          <div class="setting-row">
+            <div class="setting-info">
+              <div class="setting-name">Use System Proxy</div>
+              <div class="setting-desc">Passes system or custom proxy settings</div>
+            </div>
+            <label class="toggle">
+              <input type="checkbox" id="proxyToggle"/>
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+
+          <div class="setting-row proxy-custom-row" id="proxyCustomRow">
+            <div class="setting-info">
+              <div class="setting-name">Custom Proxy URL</div>
+              <div class="setting-desc">Override with a specific proxy (e.g. <code>http://127.0.0.1:8080</code> or <code>socks5://…</code>). Leave blank to use system proxy.</div>
+            </div>
+            <input type="text" class="setting-input" id="proxyUrl" placeholder="Leave blank = system proxy"/>
+          </div>
+        </div>
+
+        <div class="adv-section">
+          <div class="adv-section-title">
+            Protocol
+          </div>
+          <div class="setting-row">
+            <div class="setting-info">
+              <div class="setting-name">Use IPv4</div>
+              <div class="setting-desc">Force to use IPv4 for connection instead of default IPv6<br>This can reduce fetching time significantly when your connection does not have IPv6 enabled</div>
+            </div>
+            <label class="toggle">
+              <input type="checkbox" id="ipv4Toggle"/>
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+
+        </div>
+
+        <div class="adv-section">
+          <div class="adv-section-title">
+            Impersonate
+          </div>
+          <div class="setting-row">
+            <div class="setting-info">
+              <div class="setting-name">Turn on/off impersonate</div>
+              <div class="setting-desc">Impersonate is a feature in yt-dlp that allows it to disguise its network connection to look like a real web browser and OS</div>
+            </div>
+            <label class="toggle">
+              <input type="checkbox" id="impersonateEnabled"/>
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+
+          <div class="setting-row" id="impersonateTargetRow">
+            <div class="setting-info">
+              <div class="setting-name">Impersonation Target</div>
+              <div class="setting-desc">Choose which browser and device profile to mimic when accessing the web.</div>
+            </div>
+            <select class="setting-select impersonate-target-select" id="impersonateTarget">
+              <option value="">Choose…</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="adv-section">
+          <div class="adv-section-title">
+            Connection Timeout
+          </div>
+          <div class="setting-row">
+            <div class="setting-info">
+              <div class="setting-name">Connection Timeout (seconds)</div>
+              <div class="setting-desc">Maximum time to wait for an unresponsive server before retrying.</div>
+            </div>
+            <input type="number" min="1" step="1" class="setting-input" id="socketTimeoutInput" placeholder="Leave blank = Default"/>
+          </div>
+        </div>
+
+        <div class="adv-section">
+          <div class="adv-section-title">
+            Connection Source
+          </div>
+          <div class="setting-row">
+            <div class="setting-info">
+              <div class="setting-name">Connection Source</div>
+              <div class="setting-desc">Choose which internet connection this app should use.</div>
+            </div>
+            <select class="setting-select" id="sourceAddressSelect">
+              <option value="">Automatic (Default)</option>
+            </select>
+          </div>
+
+          <div class="setting-row-note" id="sourceAddressNote" hidden>
+            Only one active connection detected
+          </div>
+
+          <div class="setting-row">
+            <div class="setting-info">
+              <div class="setting-name">Multi-Network <span class="setting-preview-badge">Preview</span></div>
+              <div class="setting-desc">Distribute yt-dlp connections across selected adapters. Requires two active physical IPv4 adapters and forces IPv4 while active. Cannot be combined with a custom proxy.</div>
+              <div class="setting-desc">Note: This feature is in preview, and stability is not guaranteed.</div>
+            </div>
+            <label class="toggle"><input type="checkbox" id="multiNetworkToggle"/><span class="toggle-slider"></span></label>
+          </div>
+          <div class="multi-network-group" id="multiNetworkGroup" hidden>
+            <div class="setting-name">Adapters to balance across</div>
+            <div class="setting-desc">Applies to format and playlist fetches, queued and scheduled yt-dlp downloads, and the browser companion. HTTP/Torrent and yt-dlp external-downloaders (including aria2) are not routed.</div>
+            <div class="multi-network-adapters" id="multiNetworkAdapters"></div>
+            <div class="setting-row-note" id="multiNetworkNote" aria-live="polite"></div>
+          </div>
+          
+        </div>
+
+        <div class="adv-section">
+          <div class="adv-section-title"> Transmission </div>
+          <div class="setting-row">
+            <div class="setting-info">
+              <div class="setting-name"> Speed Limit (MB/s) </div>
+              <div class="setting-desc">Limit speed to avoid network congestion</div>
+            </div>
+            <input type="number" id="speedLimitInput" class="setting-input" min="0" step="0.1" placeholder="Unlimited"/>
+          </div>
+        </div>
+
+      </div>
+
+      <!--Authentication & SponsorBlock -->
+
+      <div class="adv-tab" id="authTab">
+        <div class="adv-section">
+          <div class="adv-section-title">
+            Authentication
+          </div>
+          <div class="adv-notice">
+            vid-dl does not store passwords. Browser authentication uses your existing login session through yt-dlp.
+          </div>
+          <div class="setting-row">
+            <div class="setting-info">
+              <div class="setting-name">Enable Browser Authentication</div>
+              <div class="setting-desc">Passes browser cookies to yt-dlp and get access to private or age-restricted content.<br>Your credentials are safe and vid-dl or yt-dlp does not store passwords.</div>
+            </div>
+            <label class="toggle">
+              <input type="checkbox" id="cookieToggle"/>
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+
+          <div id="cookieSettings" class="cookie-settings-group" hidden>
+            <div class="cookie-row">
+              <div class="cookie-field">
+                <label class="form-label">Browser</label>
+                <select id="cookieBrowserSelect" class="setting-select">
+                  <option value="edge">Microsoft Edge</option>
+                  <option value="chrome">Google Chrome</option>
+                  <option value="firefox">Mozilla Firefox</option>
+                  <option value="brave">Brave</option>
+                </select>
+              </div>
+              <div class="cookie-field">
+                <label class="form-label">Profile
+                  <span class="profile-info" data-tooltip="How to find your profile name: Log into the profile you want in the browser, then go to chrome://version (or edge://version / brave://version) and look for the 'Profile Path' field. The last part of the path is your profile name (e.g., Default, Profile 16).">!</span>
+                </label>
+                <select id="cookieProfileSelect" class="setting-select">
+                  <option value="Default">Default</option>
+                </select>
+              </div>
+            </div>
+            <div class="setting-desc" style="margin-top: 8px;">
+              Note: It only receives the permissions of the account currently active in that browser session.
+            </div>
+          </div>
+
+          <div class="setting-row">
+            <div class="setting-info">
+              <div class="setting-name">Use cookie.txt File</div>
+              <div class="setting-desc">Use an exported cookies file instead of browser authentication.<br>Install a browser extension like <a class="setting-link" data-url="https://chromewebstore.google.com/detail/get-cookiestxt-locally/cclelndahbckbenkjhflpdbgdldlbecc">Get cookies.txt LOCALLY</a> to export your cookies.</div>
+            </div>
+            <label class="toggle">
+              <input type="checkbox" id="cookieTxtToggle"/>
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+
+          <div id="cookieTxtSettings" class="cookie-settings-group" hidden>
+            <div class="cookie-row">
+              <div class="cookie-field" style="flex:1;">
+                <label class="form-label">Cookie File Path</label>
+                <div class="cookie-txt-path-row">
+                  <span class="cookie-txt-path" id="cookieTxtPath">No file selected</span>
+                  <button type="button" class="setting-btn" id="chooseCookieTxtBtn">Browse</button>
+                  <button type="button" class="setting-reset-btn" id="clearCookieTxtBtn" hidden>&times;</button>
+                </div>
+              </div>
+            </div>
+            <div class="setting-desc" style="margin-top: 8px;">
+              Export cookies from the site you want to download, save as <code>cookies.txt</code>, and select it here. The file is passed directly to yt-dlp.
+            </div>
+          </div>
+
+          <div class="adv-notice" style="margin-top: 8px;">
+            Browser Authentication, cookie.txt, and .netrc can be used together for different sites.
+          </div>
+        </div>
+
+        <div class="adv-section">
+          <div class="adv-section-title">
+            .netrc Authentication
+          </div>
+          <div class="setting-row">
+            <div class="setting-info">
+              <div class="setting-name">Use .netrc for Login</div>
+              <div class="setting-desc">Store your username and password in a .netrc file instead of passing them each time. This avoids interactive password prompts.</div>
+            </div>
+            <label class="toggle">
+              <input type="checkbox" id="netrcToggle"/>
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+
+          <div id="netrcSettings" class="cookie-settings-group" hidden>
+            <div class="netrc-explain">
+              <div class="netrc-what">What is .netrc?</div>
+              <div class="netrc-desc">A .netrc file stores your login credentials for different websites in one place. Create a file called <code>.netrc</code> in your user folder (<code id="netrcPath">.netrc</code>) with this format:</div>
+              <pre class="netrc-example">machine youtube login your@email.com password your_password
+machine twitch login your_username password your_password</pre>
+              <div class="netrc-steps">
+                <div class="netrc-step"><span class="netrc-step-num">1</span> Open Notepad</div>
+                <div class="netrc-step"><span class="netrc-step-num">2</span> Add your credentials using the format above</div>
+                <div class="netrc-step"><span class="netrc-step-num">3</span> Save as <code>.netrc</code> in <code id="netrcFolder">your user folder</code></div>
+                <div class="netrc-step"><span class="netrc-step-num">4</span> Right-click the file → Properties → Security → make sure only your user can read it</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="adv-notice" style="margin-top: 8px;">
+            Browser Authentication and .netrc can be used together for different sites.
+          </div>
+        </div>
+
+        <div class="adv-section">
+          <div class="adv-section-title">
+            SponsorBlock <span class="youtube-badge">Only for YouTube</span>
+          </div>
+          <div class="setting-row">
+            <div class="setting-info">
+              <div class="setting-name">Enable SponsorBlock</div>
+              <div class="setting-desc">Mark or remove sponsor segments from YouTube videos using <a class="setting-link" data-url="https://sponsor.ajay.app">SponsorBlock</a></div>
+            </div>
+            <label class="toggle">
+              <input type="checkbox" id="sponsorblockToggle"/>
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+
+          <div id="sponsorblockSettings" class="cookie-settings-group" hidden>
+            <div class="cookie-row">
+              <div class="cookie-field">
+                <label class="form-label">Action</label>
+                <select id="sponsorblockAction" class="setting-select">
+                  <option value="mark">Mark chapters</option>
+                  <option value="remove">Remove segments</option>
+                </select>
+                <div class="action-tooltip" id="actionTooltip">This feature only works with few media players like VLC</div>
+              </div>
+              <div class="cookie-field">
+                <label class="form-label">Categories</label>
+                <div class="sponsorblock-tags" id="sponsorblockCategories">
+                  <button type="button" class="sb-tag" data-cat="sponsor">Sponsor</button>
+                  <button type="button" class="sb-tag" data-cat="selfpromo">Self-promotion</button>
+                  <button type="button" class="sb-tag" data-cat="intro">Intro</button>
+                  <button type="button" class="sb-tag" data-cat="outro">Outro</button>
+                  <button type="button" class="sb-tag" data-cat="preview">Preview</button>
+                  <button type="button" class="sb-tag" data-cat="interaction">Interaction</button>
+                  <button type="button" class="sb-tag" data-cat="filler">Filler</button>
+                  <button type="button" class="sb-tag" data-cat="music_offtopic">Music Off-topic</button>
+                  <button type="button" class="sb-tag" data-cat="hook">Hook</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DEPENDENCIES -->
+      <div class="adv-tab" id="dependenciesTab">
+        <div class="adv-section">
+          <div class="adv-section-title">
+            Dependencies
+          </div>
+          <div class="adv-section-sub">
+            Check installed tools, versions, and locations. FFmpeg and FFprobe must be available together.
+          </div>
+
+          <!-- yt-dlp -->
+          <div class="dep-row">
+            <div class="dep-info">
+              <div class="dep-heading">
+                <div class="dep-name">yt-dlp</div>
+                <span class="dep-badge installed" id="dep-ytdlp-badge">Bundled</span>
+              </div>
+              <div class="dep-desc">Video extractor used to fetch media from supported websites.</div>
+              <div class="dep-detail" id="dep-ytdlp-details"></div>
+              <label class="dep-auto-check">
+                <label class="setting-checkbox">
+                  <input type="checkbox" id="autoUpdateYtdlp" />
+                  <span class="checkmark"></span>
+                </label>
+                <span>Auto-update yt-dlp</span>
+              </label>
+              <div class="progress-bar" id="prog-ytdlp" style="display:none; margin-top: 10px;">
+                <div class="progress-fill" id="fill-ytdlp"></div>
+              </div>
+            </div>
+            <div class="dep-status">
+              <span id="dep-ytdlp-status" class="dep-status-text">Checking...</span>
+            </div>
+          </div>
+
+          <!-- Deno -->
+          <div class="dep-row">
+            <div class="dep-info">
+              <div class="dep-heading">
+                <div class="dep-name">Deno</div>
+                <span class="dep-badge warning" id="dep-deno-badge">Required</span>
+              </div>
+              <div class="dep-desc">JavaScript runtime to execute JavaScript challenges, unlock the scrambled links, and give you access to all video qualities.</div>
+              <div class="dep-detail" id="dep-deno-details"></div>
+            </div>
+            <div class="dep-status">
+              <button type="button" class="dep-action primary" id="dep-deno-install" hidden>Install Now</button>
+            </div>
+          </div>
+
+          <!-- FFmpeg -->
+          <div class="dep-row">
+            <div class="dep-info">
+              <div class="dep-heading">
+                <div class="dep-name">FFmpeg</div>
+                <span class="dep-badge" id="dep-ffmpeg-badge">Searching this PC...</span>
+              </div>
+              <div class="dep-desc">Converts and processes video/audio. FFprobe is included in the same download; package size can vary by release.</div>
+              <div class="dep-detail" id="dep-ffmpeg-details"></div>
+              <div class="progress-bar" id="prog-ffmpeg" style="display:none; margin-top: 10px;">
+                <div class="progress-fill" id="fill-ffmpeg"></div>
+              </div>
+            </div>
+            <div class="dep-status">
+              <button type="button" class="dep-action" id="dep-ffmpeg-detected" hidden>Use detected copy</button>
+              <button type="button" class="dep-action primary" id="dep-ffmpeg-install" hidden>Install Now</button>
+              <button type="button" class="dep-action dep-action-secondary" id="dep-ffmpeg-stop" hidden>Stop Using it</button>
+            </div>
+          </div>
+
+          <!-- aria2c -->
+          <div class="dep-row">
+            <div class="dep-info">
+              <div class="dep-heading">
+                <div class="dep-name">aria2c</div>
+                <span class="dep-badge" id="dep-aria2c-badge">Searching this PC...</span>
+              </div>
+              <div class="dep-desc">Optional external downloader installed separately and detected by the app.</div>
+              <div class="dep-detail" id="dep-aria2c-details"></div>
+              <div class="progress-bar" id="prog-aria2c" style="display:none; margin-top: 10px;">
+                <div class="progress-fill" id="fill-aria2c"></div>
+              </div>
+            </div>
+            <div class="dep-status">
+              <button type="button" class="dep-action" id="dep-aria2c-detected" hidden>Use detected copy</button>
+              <button type="button" class="dep-action primary" id="dep-aria2c-install" hidden>Install Now</button>
+              <button type="button" class="dep-action dep-action-secondary" id="dep-aria2c-stop" hidden>Stop Using it</button>
+            </div>
+          </div>
+
+          <span id="dep-ffmpeg-status" class="dep-status-text" hidden></span>
+          <span id="dep-ffprobe-status" class="dep-status-text" hidden></span>
+          <span id="dep-aria2c-status" class="dep-status-text" hidden></span>
+        </div>
+      </div>
+
+      <div class="dep-copy-picker" id="dep-copy-picker" hidden>
+        <div class="dep-copy-picker-card" role="dialog" aria-modal="true" aria-labelledby="dep-copy-picker-title">
+          <div class="dep-copy-picker-heading">
+            <div>
+              <div class="adv-section-title" id="dep-copy-picker-title">Choose a detected copy</div>
+              <div class="adv-section-sub">Select which copy Vid-dl should use.</div>
+            </div>
+            <button type="button" class="dep-copy-picker-close" id="dep-copy-picker-close" aria-label="Close">×</button>
+          </div>
+          <div class="dep-copy-picker-options" id="dep-copy-picker-options"></div>
+        </div>
+      </div>
+
+      <!-- NOTIFICATIONS -->
+      <div class="adv-tab" id="notificationsTab">
+        <div class="adv-section">
+          <div class="adv-section-title">Notifications</div>
+          <div class="adv-section-sub">Configure push notifications for download events</div>
+
+          <div class="setting-row">
+            <div class="setting-info">
+              <div class="setting-name">Enable Notifications</div>
+              <div class="setting-desc">Master toggle for all notifications<br>When enabled, permission may be requested from the system</div>
+            </div>
+            <label class="toggle">
+              <input type="checkbox" id="notificationsEnabled"/>
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+
+          <div class="setting-row" id="notifySoundRow">
+            <div class="setting-info">
+              <div class="setting-name">Notification Sound</div>
+              <div class="setting-desc">Play a sound when a notification is received</div>
+            </div>
+            <label class="toggle">
+              <input type="checkbox" id="notifySoundEnabled"/>
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+        </div>
+
+        <div class="adv-section" id="notificationsCategories">
+          <div class="adv-section-title">Notification Categories</div>
+          <div class="adv-section-sub">Choose which events trigger a notification</div>
+
+          <div class="setting-row">
+            <div class="setting-info">
+              <div class="setting-name">Added to Queue</div>
+              <div class="setting-desc">When a video is added to the download queue</div>
+            </div>
+            <label class="toggle">
+              <input type="checkbox" id="notifyQueueAdded"/>
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+
+          <div class="setting-row">
+            <div class="setting-info">
+              <div class="setting-name">Download Milestones</div>
+              <div class="setting-desc">At 50% and 90% download progress</div>
+            </div>
+            <label class="toggle">
+              <input type="checkbox" id="notifyMilestone"/>
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+
+          <div class="setting-row">
+            <div class="setting-info">
+              <div class="setting-name">Download Complete</div>
+              <div class="setting-desc">When audio and video have finished downloading (before processing)</div>
+            </div>
+            <label class="toggle">
+              <input type="checkbox" id="notifyDownloadComplete"/>
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+
+          <div class="setting-row">
+            <div class="setting-info">
+              <div class="setting-name">Processing Done</div>
+              <div class="setting-desc">After post-processing is complete and the file is ready</div>
+            </div>
+            <label class="toggle">
+              <input type="checkbox" id="notifyDone"/>
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+
+          <div class="setting-row">
+            <div class="setting-info">
+              <div class="setting-name">Download Errors</div>
+              <div class="setting-desc">When an error occurs while downloading</div>
+            </div>
+            <label class="toggle">
+              <input type="checkbox" id="notifyError"/>
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+
+          <div class="setting-row">
+            <div class="setting-info">
+              <div class="setting-name">Queue Complete</div>
+              <div class="setting-desc">When all items in the queue have finished</div>
+            </div>
+            <label class="toggle">
+              <input type="checkbox" id="notifyQueueDone"/>
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+
+          <div class="setting-row">
+            <div class="setting-info">
+              <div class="setting-name">Playlist Complete</div>
+              <div class="setting-desc">When all videos in a playlist finish, including a count of any failures or cancellations</div>
+            </div>
+            <label class="toggle">
+              <input type="checkbox" id="notifyPlaylistDone"/>
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+
+          <div class="setting-row">
+            <div class="setting-info">
+              <div class="setting-name">App Updates</div>
+              <div class="setting-desc">When a new version of the app is available</div>
+            </div>
+            <label class="toggle">
+              <input type="checkbox" id="notifyAppUpdate"/>
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+
+          <div class="setting-row">
+            <div class="setting-info">
+              <div class="setting-name">Dependency Updates</div>
+              <div class="setting-desc">When updates are available for dependencies (yt-dlp, FFmpeg)</div>
+            </div>
+            <label class="toggle">
+              <input type="checkbox" id="notifyDependencyUpdate"/>
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- ABOUT -->
+      <!-- Lab (hidden — unlocked by clicking the version code 7 times) -->
+      <div class="adv-tab" id="labTab">
+        <div class="adv-section">
+          <div class="adv-section-title">Lab</div>
+          <div class="adv-section-sub">Experimental tools. These features are unfinished and may change or break without notice.</div>
+        </div>
+
+        <div class="adv-section">
+          <div class="adv-section-title">Internet Speed Test</div>
+          <div class="adv-section-sub">Downloads a 10 MB sample using four parallel connections. It follows the Connection settings, including Multi-Network. No data is uploaded; Cloudflare can see your IP address.</div>
+          <button type="button" class="setting-btn" id="internetSpeedTestBtn" style="margin-top: 10px;">Run Speed Test</button>
+          <div class="setting-desc" id="internetSpeedTestResult" role="status" aria-live="polite" style="margin-top: 10px;"></div>
+        </div>
+
+        <div class="adv-section">
+          <div class="adv-section-title">Browser Companion</div>
+          <div class="adv-section-sub">Connect the browser companion to vid-dl. </div>
+          <div class="setting-desc" id="extensionLabStatus" role="status" aria-live="polite" style="margin-top: 10px;">Register the Native Messaging host once for Chrome, Edge, and Firefox.</div>
+          <button type="button" class="setting-btn" id="extensionRegisterBtn" style="margin-top: 10px;">Connect Browser Companion</button>
+          <div class="setting-desc" style="margin-top: 8px;">After registration, restart your browser. Format fetching, quality selection, settings, downloads, and progress use the app’s JSON-RPC Native Messaging connection.</div>
+        </div>
+
+      </div>
+
+      <div class="adv-tab" id="aboutTab">
+        <div class="adv-section">
+          <div class="adv-section-title">About</div>
+          <div class="adv-section-sub" style="line-height:1.8">
+            <a class="setting-link" href="#" data-url="https://github.com/Project-Vid-dl/vid-dl/">GitHub</a> ·
+            <a class="setting-link" href="#" data-url="https://vid-dl.pages.dev/docs">Read Docs</a> ·
+            <a class="setting-link" href="#" data-url="https://vid-dl.pages.dev/report">Report an Issue</a>
+            <br>
+            Made with &hearts; by Soniru
+            <br><br>
+            Powered by <strong>yt-dlp</strong><br>
+            Other Dependencies : FFmpeg (post-processor) and aria2c (HTTP connection manager)
+            <br>
+            <a href="#" id="viewThirdPartyNotices">View license</a>
+            <br><br>
+            Version: 2.0.0 (Stable release) <br>
+          </div>
+        </div>
+      </div>
+  </div>
+
+    <button class="adv-close-btn" id="advSettingsCloseBtn">✕</button>
+
+  </div>
+</div>
+
+<!-- STARTUP STATUS -->
+<div id="startupStatus" class="startup-status" hidden>
+  <span class="startup-status-text">Starting…</span>
+</div>
+
+</body>
+</html>

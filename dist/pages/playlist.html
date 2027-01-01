@@ -1,0 +1,149 @@
+<section class="playlist-page" id="playlistPage">
+  <header class="playlist-page-header">
+    <h1>Download a YouTube playlist</h1>
+  </header>
+
+  <div class="download-box playlist-download-box">
+    <div class="input-wrap playlist-url-row">
+      <input id="playlistUrl" class="setting-input" type="url" autocomplete="off" spellcheck="false"
+        placeholder="Paste a direct YouTube playlist URL…" aria-label="YouTube playlist URL">
+      <button id="playlistPasteBtn" class="paste-btn" type="button" aria-label="Paste and fetch playlist">
+        <span class="paste-btn-icon" aria-hidden="true"></span>
+      </button>
+      <button id="playlistFetchBtn" class="download-btn" type="button">Fetch</button>
+    </div>
+    <p class="playlist-help">This page accepts direct YouTube playlist links only. It is separate from single-video downloads.</p>
+    <p id="playlistStatus" class="playlist-status" role="status" aria-live="polite"></p>
+  </div>
+
+  <section id="playlistPreview" class="playlist-preview" hidden aria-live="polite">
+    <div class="playlist-preview-heading">
+      <div>
+        <h2 id="playlistTitle"></h2>
+        <p id="playlistCount"></p>
+      </div>
+      <span class="playlist-provider">YouTube playlist</span>
+    </div>
+    <ol id="playlistEntries" class="playlist-entry-list"></ol>
+    <p id="playlistEntriesMore" class="playlist-entries-more" hidden></p>
+  </section>
+
+  <section class="playlist-filter-section" aria-labelledby="playlistFiltersTitle">
+    <div class="playlist-section-heading">
+      <div>
+        <h2 id="playlistFiltersTitle">Filters</h2>
+        <p>Filters are passed to yt-dlp and applied to each video independently.</p>
+      </div>
+    </div>
+
+    <div class="playlist-filter-grid">
+      <section class="playlist-filter-card playlist-filter-wide">
+        <h3>Upload dates</h3>
+        <p class="playlist-filter-description">Keep videos uploaded on, before, or after a date.</p>
+        <div class="playlist-form-row">
+          <label for="playlistDatePreset">Quick presets</label>
+          <select id="playlistDatePreset" class="setting-select">
+            <option value="off">Off</option>
+            <option value="today">Today</option>
+            <option value="yesterday">Yesterday</option>
+            <option value="last7">Last 7 days</option>
+            <option value="last30">Last 30 days</option>
+            <option value="custom">Custom date rule</option>
+          </select>
+        </div>
+        <div id="playlistCustomDateFields" class="playlist-custom-date-fields" hidden>
+          <div class="playlist-form-row">
+            <label for="playlistDateRule">Match rule</label>
+            <select id="playlistDateRule" class="setting-select">
+              <option value="date">On date</option>
+              <option value="before">On or before</option>
+              <option value="after">On or after</option>
+            </select>
+          </div>
+          <div class="playlist-form-row">
+            <label for="playlistDate">Upload date</label>
+            <input id="playlistDate" class="setting-input" type="date">
+          </div>
+        </div>
+        <p class="playlist-filter-hint">Only items with upload dates yt-dlp can determine can match this filter.</p>
+      </section>
+
+      <section class="playlist-filter-card">
+        <h3>File size</h3>
+        <p class="playlist-filter-description">Optional minimum and maximum size for each video.</p>
+        <div class="playlist-size-fields">
+          <div class="playlist-form-row">
+            <label for="playlistMinSize">Minimum file size</label>
+            <div class="playlist-size-control">
+              <input id="playlistMinSize" class="setting-input" type="number" min="0" step="any" placeholder="Off">
+              <select id="playlistMinUnit" class="setting-select" aria-label="Minimum file size unit">
+                <option value="K">KB</option>
+                <option value="M" selected>MB</option>
+                <option value="G">GB</option>
+              </select>
+            </div>
+          </div>
+          <div class="playlist-form-row">
+            <label for="playlistMaxSize">Maximum file size</label>
+            <div class="playlist-size-control">
+              <input id="playlistMaxSize" class="setting-input" type="number" min="0" step="any" placeholder="Off">
+              <select id="playlistMaxUnit" class="setting-select" aria-label="Maximum file size unit">
+                <option value="K">KB</option>
+                <option value="M" selected>MB</option>
+                <option value="G">GB</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="playlist-filter-card playlist-filter-wide">
+        <h3>Advanced filters</h3>
+        <p class="playlist-filter-description">Optional raw yt-dlp filters for video metadata.</p>
+        <div class="playlist-form-row">
+          <label for="playlistMatchFilter">Match filter</label>
+          <textarea id="playlistMatchFilter" class="setting-input playlist-filter-textarea"
+            placeholder="!is_live &amp; duration &gt;? 600"></textarea>
+          <span class="playlist-filter-hint">Example: <code>!is_live &amp; like_count &gt;? 100</code></span>
+        </div>
+        <div class="playlist-form-row">
+          <label for="playlistBreakFilter">Break-match filter</label>
+          <textarea id="playlistBreakFilter" class="setting-input playlist-filter-textarea"
+            placeholder="duration &gt;? 3600"></textarea>
+          <span class="playlist-filter-hint">This filter applies to each separate video job; a non-matching video does not stop later jobs.</span>
+        </div>
+      </section>
+
+      <section class="playlist-filter-card playlist-filter-wide">
+        <h3>Video quality</h3>
+        <p class="playlist-filter-description">Choose the maximum resolution for each playlist video.</p>
+        <select id="playlistQuality" class="setting-select">
+          <option value="bestvideo*+bestaudio/best">Best available</option>
+          <option value="bestvideo*[height&lt;=4320]+bestaudio/best[height&lt;=4320]">Up to 8K</option>
+          <option value="bestvideo*[height&lt;=2160]+bestaudio/best[height&lt;=2160]">Up to 4K</option>
+          <option value="bestvideo*[height&lt;=1440]+bestaudio/best[height&lt;=1440]">Up to 1440p</option>
+          <option value="bestvideo*[height&lt;=1080]+bestaudio/best[height&lt;=1080]">Up to 1080p</option>
+          <option value="bestvideo*[height&lt;=720]+bestaudio/best[height&lt;=720]">Up to 720p</option>
+          <option value="bestvideo*[height&lt;=480]+bestaudio/best[height&lt;=480]">Up to 480p</option>
+        </select>
+      </section>
+
+      <section class="playlist-filter-card playlist-filter-wide playlist-rate-limit">
+        <div>
+          <h3>Rate-limit protection</h3>
+          <p class="playlist-filter-description">YouTube may rate-limit requests for longer playlists. Recommended for playlists over 100 videos.</p>
+        </div>
+        <label class="setting-checkbox" title="Add yt-dlp's recommended sleep delays">
+          <input id="playlistSleepToggle" type="checkbox">
+          <span class="checkmark"></span>
+          <span class="playlist-rate-limit-label">Add delays between requests</span>
+        </label>
+      </section>
+    </div>
+
+    <div class="playlist-download-row">
+      <p>Videos appear together in one compact playlist group, but each download can succeed or fail independently.</p>
+      <button id="playlistDownloadBtn" class="download-btn" type="button" disabled>Download playlist</button>
+    </div>
+  </section>
+</section>

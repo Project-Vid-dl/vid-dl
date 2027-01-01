@@ -1,0 +1,40 @@
+<div class="hero" data-source="youtube">
+      <h1 id="heroTitle">Download any YouTube videos</h1>
+
+    <div class="download-box">
+      <div class="youtube-url-entry">
+        <div class="input-wrap">
+          <input type="text" id="url" placeholder="Paste YouTube URL here…" autocomplete="off" spellcheck="false"/>
+          <button type="button" class="paste-btn" id="pasteBtn" aria-label="Paste and fetch">
+            <span class="paste-btn-icon" aria-hidden="true"></span>
+          </button>
+          <button id="fetchBtn" class="download-btn">Fetch</button>
+        </div>
+        <div id="youtubeUrlRouteNotice" class="youtube-url-route-notice" aria-live="polite" aria-hidden="true">
+          <a href="#other" id="youtubeUrlRouteAction" class="setting-link"></a>
+        </div>
+      </div>
+
+      <div class="controls-row">
+        <button id="downloadBtn" class="download-btn"> <span class="btn-icon">↓</span>Download</button>
+        <button id="scheduleDownloadBtn" class="schedule-download-btn" type="button" aria-label="Schedule Download">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
+          <span class="schedule-download-label">Schedule</span>
+        </button>
+      </div>
+
+      <div id="qualityPanel" class="quality-panel"></div>
+    
+    </div>
+
+    <div class="drop-zone" id="dropZone">
+      <span class="drop-icon">⤵</span>
+      <span class="drop-text">
+        <span class="drop-title">Drop a URL file or drag &amp; drop links here</span>
+        <span class="drop-sub">TXT · CSV · XML · MD · pasted URL list — one URL per row</span>
+      </span>
+
+      <input type="file" id="urlFileInput" accept=".txt,.csv,.xml,.md" hidden/>
+      
+    </div>
+</div>

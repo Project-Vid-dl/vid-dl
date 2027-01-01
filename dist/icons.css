@@ -1,0 +1,64 @@
+.home-action-icon img,
+.home-recent-icon img,
+.home-action-brands img {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+  pointer-events: none;
+  filter: var(--home-icon-filter);
+}
+
+.home-action-icon img {
+  display: block;
+}
+
+.home-action-brands {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+  width: 36px;
+  height: 36px;
+  flex: 0 0 36px;
+  padding: 4px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg3);
+}
+
+.home-action-brands img {
+  width: 100%;
+  height: 100%;
+  padding: 0;
+}
+
+.home-action-card:hover .home-action-icon,
+.home-action-card:hover .home-action-brands {
+  border-color: color-mix(in srgb, var(--accent) 35%, var(--border));
+}
+
+.home-recent-icon {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--bg3);
+  border-radius: 8px;
+  padding: 4px;
+}
+
+.home-recent-icon img {
+  width: 20px;
+  height: 20px;
+}
+
+.home-recent-item {
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.home-recent-item:hover,
+.home-recent-item:focus-within {
+  background-color: var(--bg3);
+}

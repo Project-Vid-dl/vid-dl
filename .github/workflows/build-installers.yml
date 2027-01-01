@@ -1,0 +1,146 @@
+name: Build installers
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  prepare-release:
+    name: Prepare GitHub release
+    runs-on: ubuntu-latest
+    steps:
+      - name: Create release for tag if needed
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ github.ref_name }}
+        run: |
+          if gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
+            echo "Release $RELEASE_TAG already exists."
+          else
+            gh release create "$RELEASE_TAG" --generate-notes
+          fi
+
+  build:
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.runner }}
+    needs: prepare-release
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Windows x64
+            runner: windows-latest
+            platform: windows
+            ytdlp_asset: yt-dlp.exe
+            ytdlp_destination: yt-dlp.exe
+          - name: Windows ARM64
+            runner: windows-11-arm
+            platform: windows
+            ytdlp_asset: yt-dlp_arm64.exe
+            ytdlp_destination: yt-dlp.exe
+          - name: Linux x64
+            runner: ubuntu-24.04
+            platform: linux
+            ytdlp_asset: yt-dlp_linux
+          - name: Linux ARM64
+            runner: ubuntu-24.04-arm
+            platform: linux
+            ytdlp_asset: yt-dlp_linux_aarch64
+
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Install Linux build dependencies
+        if: matrix.platform == 'linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            build-essential \
+            curl \
+            file \
+            libayatana-appindicator3-dev \
+            libfuse2 \
+            libssl-dev \
+            libwebkit2gtk-4.1-dev \
+            librsvg2-dev \
+            patchelf \
+            wget
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Set up Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache Rust build
+        uses: swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+
+      - name: Install frontend dependencies
+        run: npm ci
+
+      - name: Download platform yt-dlp
+        if: matrix.platform == 'windows'
+        shell: pwsh
+        run: |
+          $binDirectory = "src-tauri/bin"
+          New-Item -ItemType Directory -Force -Path $binDirectory | Out-Null
+          Get-ChildItem -LiteralPath $binDirectory -File | Remove-Item -Force
+          $url = "https://github.com/yt-dlp/yt-dlp/releases/latest/download/${{ matrix.ytdlp_asset }}"
+          Invoke-WebRequest -Uri $url -OutFile "$binDirectory/${{ matrix.ytdlp_destination }}"
+          $unexpectedItems = Get-ChildItem -LiteralPath $binDirectory -Force |
+            Where-Object { $_.Name -ne "${{ matrix.ytdlp_destination }}" }
+          if ($unexpectedItems) {
+            throw "The bundle directory must contain only ${{ matrix.ytdlp_destination }}."
+          }
+
+      - name: Download platform yt-dlp
+        if: matrix.platform == 'linux'
+        run: |
+          mkdir -p src-tauri/bin
+          find src-tauri/bin -maxdepth 1 -type f -delete
+          curl --fail --location --retry 3 \
+            "https://github.com/yt-dlp/yt-dlp/releases/latest/download/${{ matrix.ytdlp_asset }}" \
+            --output src-tauri/bin/yt-dlp
+          chmod +x src-tauri/bin/yt-dlp
+          unexpected_item="$(find src-tauri/bin -mindepth 1 -maxdepth 1 ! -name yt-dlp -print -quit)"
+          if [ -n "$unexpected_item" ]; then
+            echo "Unexpected item in yt-dlp bundle directory: $unexpected_item" >&2
+            exit 1
+          fi
+
+      - name: Build Windows NSIS installer
+        if: matrix.platform == 'windows'
+        run: npm run build -- --bundles nsis
+
+      - name: Build Linux installers
+        if: matrix.platform == 'linux'
+        run: npm run build
+
+      - name: Upload installers to GitHub release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ github.ref_name }}
+          BUILD_PLATFORM: ${{ matrix.platform }}
+        run: |
+          if ($env:BUILD_PLATFORM -eq "windows") {
+            $assets = Get-ChildItem -Path "src-tauri/target/release/bundle" -Recurse -Filter "*-setup.exe" -File |
+              Select-Object -ExpandProperty FullName
+          } else {
+            $assets = Get-ChildItem -Path "src-tauri/target/release/bundle" -Recurse -File |
+              Select-Object -ExpandProperty FullName
+          }
+          if (-not $assets) {
+            throw "No installer files were produced."
+          }
+          gh release upload "$env:RELEASE_TAG" $assets --clobber

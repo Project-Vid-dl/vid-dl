@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Video processor logo">
+  <g fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M196 126V82M256 126V82M316 126V82M196 430v-44M256 430v-44M316 430v-44M126 196H82M126 256H82M126 316H82M430 196h-44M430 256h-44M430 316h-44" stroke-width="16"/>
+    <rect x="126" y="126" width="260" height="260" rx="38" stroke-width="18"/>
+    <rect x="181" y="198" width="150" height="116" rx="16" stroke-width="13"/>
+    <path d="m237 223 52 33-52 33z" fill="#000" stroke="none"/>
+  </g>
+</svg>

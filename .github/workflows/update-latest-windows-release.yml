@@ -1,0 +1,95 @@
+name: Update latest Windows release assets
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  latest-release:
+    name: Find latest published release
+    runs-on: ubuntu-latest
+    outputs:
+      tag: ${{ steps.resolve.outputs.tag }}
+    steps:
+      - name: Resolve latest release tag
+        id: resolve
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPOSITORY: ${{ github.repository }}
+        run: |
+          tag="$(gh release view --repo "$REPOSITORY" --json tagName --jq .tagName)"
+          if [ -z "$tag" ]; then
+            echo "Could not resolve the latest published release tag." >&2
+            exit 1
+          fi
+          echo "Latest published release: $tag"
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+
+  build:
+    name: Windows ${{ matrix.architecture }}
+    runs-on: ${{ matrix.runner }}
+    needs: latest-release
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - architecture: x64
+            runner: windows-latest
+            ytdlp_asset: yt-dlp.exe
+          - architecture: ARM64
+            runner: windows-11-arm
+            ytdlp_asset: yt-dlp_arm64.exe
+
+    steps:
+      - name: Check out selected source branch
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Set up Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache Rust build
+        uses: swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+
+      - name: Install frontend dependencies
+        run: npm ci
+
+      - name: Download Windows yt-dlp
+        shell: pwsh
+        run: |
+          $binDirectory = "src-tauri/bin"
+          New-Item -ItemType Directory -Force -Path $binDirectory | Out-Null
+          Get-ChildItem -LiteralPath $binDirectory -File | Remove-Item -Force
+          $url = "https://github.com/yt-dlp/yt-dlp/releases/latest/download/${{ matrix.ytdlp_asset }}"
+          Invoke-WebRequest -Uri $url -OutFile "$binDirectory/yt-dlp.exe"
+          $unexpectedItems = Get-ChildItem -LiteralPath $binDirectory -Force |
+            Where-Object { $_.Name -ne "yt-dlp.exe" }
+          if ($unexpectedItems) {
+            throw "The bundle directory must contain only yt-dlp.exe."
+          }
+
+      - name: Build Windows NSIS installer
+        run: npm run build -- --bundles nsis
+
+      - name: Upload Windows installers to latest release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ needs.latest-release.outputs.tag }}
+          REPOSITORY: ${{ github.repository }}
+        run: |
+          $assets = Get-ChildItem -Path "src-tauri/target/release/bundle" -Recurse -Filter "*-setup.exe" -File |
+            Select-Object -ExpandProperty FullName
+          if (-not $assets) {
+            throw "No Windows NSIS setup .exe was produced."
+          }
+          gh release upload "$env:RELEASE_TAG" $assets --repo "$env:REPOSITORY" --clobber

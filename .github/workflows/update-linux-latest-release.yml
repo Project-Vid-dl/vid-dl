@@ -1,0 +1,146 @@
+name: Update latest release with Linux installers
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  latest-release:
+    name: Find latest published release
+    runs-on: ubuntu-latest
+    outputs:
+      tag: ${{ steps.resolve.outputs.tag }}
+    steps:
+      - name: Resolve latest release tag
+        id: resolve
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPOSITORY: ${{ github.repository }}
+        run: |
+          tag="$(gh release view --repo "$REPOSITORY" --json tagName --jq .tagName)"
+          if [ -z "$tag" ]; then
+            echo "Could not resolve the latest published release tag." >&2
+            exit 1
+          fi
+          echo "Latest published release: $tag"
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+
+  build:
+    name: Linux ${{ matrix.name }}
+    runs-on: ${{ matrix.runner }}
+    needs: latest-release
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: x64
+            runner: ubuntu-24.04
+            asset_arch: amd64
+            ytdlp_asset: yt-dlp_linux
+          - name: ARM64
+            runner: ubuntu-24.04-arm
+            asset_arch: aarch64
+            ytdlp_asset: yt-dlp_linux_aarch64
+
+    steps:
+      - name: Check out selected source branch
+        uses: actions/checkout@v4
+
+      - name: Install Linux build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            build-essential \
+            curl \
+            file \
+            libayatana-appindicator3-dev \
+            libfuse2 \
+            libssl-dev \
+            libwebkit2gtk-4.1-dev \
+            librsvg2-dev \
+            patchelf \
+            wget
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Set up Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache Rust build
+        uses: swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+
+      - name: Install frontend dependencies
+        run: npm ci
+
+      - name: Download platform yt-dlp
+        run: |
+          mkdir -p src-tauri/bin
+          find src-tauri/bin -maxdepth 1 -type f -delete
+          curl --fail --location --retry 3 \
+            "https://github.com/yt-dlp/yt-dlp/releases/latest/download/${{ matrix.ytdlp_asset }}" \
+            --output src-tauri/bin/yt-dlp
+          chmod +x src-tauri/bin/yt-dlp
+          unexpected_item="$(find src-tauri/bin -mindepth 1 -maxdepth 1 ! -name yt-dlp -print -quit)"
+          if [ -n "$unexpected_item" ]; then
+            echo "Unexpected item in yt-dlp bundle directory: $unexpected_item" >&2
+            exit 1
+          fi
+
+      - name: Build Linux installers
+        run: npm run build
+
+      - name: Name and upload Linux installers to latest release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ needs.latest-release.outputs.tag }}
+          REPOSITORY: ${{ github.repository }}
+          ASSET_ARCH: ${{ matrix.asset_arch }}
+        run: |
+          set -euo pipefail
+
+          expected_machine="x86_64"
+          if [ "$ASSET_ARCH" = "aarch64" ]; then
+            expected_machine="aarch64"
+          fi
+          actual_machine="$(uname -m)"
+          if [ "$actual_machine" != "$expected_machine" ]; then
+            echo "Expected $expected_machine runner, got $actual_machine." >&2
+            exit 1
+          fi
+
+          app_name="$(jq -r '.productName' src-tauri/tauri.conf.json)"
+          version="$(jq -r '.version' src-tauri/tauri.conf.json)"
+          stage_dir="$(mktemp -d)"
+          trap 'rm -rf "$stage_dir"' EXIT
+
+          find_one_package() {
+            extension="$1"
+            mapfile -d '' -t matches < <(
+              find src-tauri/target/release/bundle -type f -iname "*.${extension}" -print0
+            )
+            if [ "${#matches[@]}" -ne 1 ]; then
+              echo "Expected one .$extension package, found ${#matches[@]}." >&2
+              printf '%s\n' "${matches[@]}" >&2
+              return 1
+            fi
+            printf '%s' "${matches[0]}"
+          }
+
+          cp "$(find_one_package deb)" \
+            "$stage_dir/${app_name}_${version}_${ASSET_ARCH}.deb"
+          cp "$(find_one_package rpm)" \
+            "$stage_dir/${app_name}_${version}_${ASSET_ARCH}.rpm"
+          cp "$(find_one_package appimage)" \
+            "$stage_dir/${app_name}_${version}_${ASSET_ARCH}.AppImage"
+
+          gh release upload "$RELEASE_TAG" "$stage_dir"/* \
+            --repo "$REPOSITORY" \
+            --clobber

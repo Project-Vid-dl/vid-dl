@@ -86,3 +86,9 @@ Open a [GitHub issue](https://github.com/Project-Vid-dl/vid-dl/issues) to report
 - [Tauri](https://tauri.app/) provides the desktop application framework.
 - FFmpeg is used for supported media post-processing.
 - Third-party notices are included in [`licenses/3rd-party-licenses.txt`](licenses/3rd-party-licenses.txt).
+
+## 
+Copyright (c) 2026-2027 Soniru Sandes. All rights reserved.  
+The source code is published for viewing only. No permission is granted
+to copy, modify, or redistribute it without written consent.  
+Official release binaries may be used free of charge.
